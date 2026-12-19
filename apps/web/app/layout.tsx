@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { AssistantFab } from "@/components/assistant/assistant-launcher";
+import { ChatDrawer } from "@/components/assistant/chat-drawer";
+import { ChatProvider } from "@/components/assistant/chat-provider";
 import { CartBar } from "@/components/layout/cart-bar";
 import { Header } from "@/components/layout/header";
 import { ThemeVariables } from "@/components/layout/theme-variables";
@@ -25,9 +28,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <ShopProvider>
           <SheetsProvider>
-            <Header />
-            <main className="flex-1">{children}</main>
-            <CartBar />
+            <ChatProvider>
+              <Header />
+              <main className="flex-1">{children}</main>
+              <CartBar />
+              <AssistantFab />
+              <ChatDrawer />
+            </ChatProvider>
           </SheetsProvider>
         </ShopProvider>
       </body>

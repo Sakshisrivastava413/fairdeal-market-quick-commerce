@@ -30,7 +30,8 @@ export interface ShopActions {
   setQuantity(variantId: string, quantity: number): CartResult;
   removeFromCart(variantId: string): void;
   clearCart(): void;
-  placeOrder(): PlaceOrderResult;
+  /** Places the current Cart. orderId lets the Assistant name the Order before it exists. */
+  placeOrder(options?: { orderId?: string }): PlaceOrderResult;
   /** Clears all Carts and device-placed Orders, restoring the seed data. */
   resetDemo(): void;
 }
@@ -125,7 +126,7 @@ export function createShopStore(options: ShopStoreOptions = {}) {
         writeCart([]);
       },
 
-      placeOrder() {
+      placeOrder(options) {
         const state = get();
         const cart = cartOf(state);
         if (cart.length === 0) return { ok: false, reason: "empty_cart" };
@@ -134,7 +135,7 @@ export function createShopStore(options: ShopStoreOptions = {}) {
         const isFirstOrder = selectOrderHistory(state, userId).length === 0;
         const lines = toOrderLines(cart);
         const order: Order = {
-          id: generateOrderId(),
+          id: options?.orderId ?? generateOrderId(),
           userId,
           placedAt: now().toISOString(),
           status: "placed",

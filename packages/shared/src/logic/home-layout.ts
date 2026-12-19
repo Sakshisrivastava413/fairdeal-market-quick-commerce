@@ -83,8 +83,8 @@ const variantsToItems = (variantIds: string[]): CatalogItem[] =>
     return item ? [item] : [];
   });
 
-/** Variants ranked by how many Orders contained them, then by most recent. */
-function buyAgain(history: Order[]): CatalogItem[] {
+/** Variants ranked by how many Orders contained them, then by most recent. Out of Stock ones included. */
+export function buyAgain(history: Order[]): CatalogItem[] {
   const stats = new Map<string, { orders: number; lastAt: number }>();
   for (const order of history) {
     const at = Date.parse(order.placedAt);

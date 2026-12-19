@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MapPin, ShoppingBag, Zap } from "lucide-react";
 import { DELIVERY_ETA_MINUTES, formatRupees } from "@fairdeal/shared";
+import { AssistantPill } from "@/components/assistant/assistant-launcher";
 import { Avatar } from "@/components/ui/avatar";
 import { useCartCount, useCartSummary, useCurrentUser, useHydrated } from "@/lib/hooks";
 
@@ -26,6 +27,7 @@ export function Header() {
             {hydrated ? <DeliveryAddress /> : <p className="h-4 w-40 animate-pulse rounded bg-line" />}
           </div>
         </div>
+        <AssistantPill />
         <div className="ml-auto flex items-center gap-2 sm:gap-3">{hydrated ? <HeaderActions /> : <div className="h-10 w-32 animate-pulse rounded-xl bg-line" />}</div>
       </div>
     </header>
