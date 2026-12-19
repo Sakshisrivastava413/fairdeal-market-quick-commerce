@@ -34,3 +34,10 @@ export function resolvePersona(orderHistory: Order[]): PersonaResult {
 }
 
 const plural = (n: number, word: string) => (n === 1 ? word : `${word}s`);
+
+/** Display names, matching GLOSSARY.md. */
+export const PERSONA_LABELS: Record<PersonaResult["persona"], string> = {
+  new: "New user",
+  regular: "Regular",
+  dealSeeker: "Deal Seeker",
+};

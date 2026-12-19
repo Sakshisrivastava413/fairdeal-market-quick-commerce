@@ -1,176 +1,129 @@
 {
   "categories": [
-    { "id": "beverages", "name": "Beverages", "image": "/images/categories/beverages.webp" },
-    { "id": "snacks", "name": "Snacks & Sweets", "image": "/images/categories/snacks.webp" },
-    { "id": "dairy", "name": "Dairy, Bread & Eggs", "image": "/images/categories/dairy.webp" },
-    { "id": "staples", "name": "Atta, Rice & Staples", "image": "/images/categories/staples.webp" },
-    { "id": "household", "name": "Household", "image": "/images/categories/household.webp" },
-    { "id": "personal-care", "name": "Personal Care", "image": "/images/categories/personal-care.webp" }
+    {"id": "beverages", "name": "Beverages", "image": "/images/categories/beverages.webp", "emoji": "🥤", "tint": "#E6F0FF"},
+    {"id": "snacks", "name": "Snacks & Sweets", "image": "/images/categories/snacks.webp", "emoji": "🍪", "tint": "#FFF1DC"},
+    {"id": "dairy", "name": "Dairy, Bread & Eggs", "image": "/images/categories/dairy.webp", "emoji": "🥛", "tint": "#EEF6FF"},
+    {"id": "staples", "name": "Atta, Rice & Staples", "image": "/images/categories/staples.webp", "emoji": "🌾", "tint": "#FBF3E4"},
+    {"id": "household", "name": "Household", "image": "/images/categories/household.webp", "emoji": "🧴", "tint": "#E9F7F1"},
+    {"id": "personal-care", "name": "Personal Care", "image": "/images/categories/personal-care.webp", "emoji": "🧼", "tint": "#F6ECFA"}
   ],
   "products": [
-    { "id": "coca-cola", "name": "Coca-Cola", "brand": "Coca-Cola", "categoryId": "beverages", "image": "/images/products/coca-cola.webp", "synonyms": ["coke", "cola", "soft drink"], "popularity": 96, "addedAt": "2025-01-10" },
-    { "id": "thums-up", "name": "Thums Up", "brand": "Coca-Cola", "categoryId": "beverages", "image": "/images/products/thums-up.webp", "synonyms": ["cola", "soft drink"], "popularity": 88, "addedAt": "2025-01-10" },
-    { "id": "sprite", "name": "Sprite", "brand": "Coca-Cola", "categoryId": "beverages", "image": "/images/products/sprite.webp", "synonyms": ["lemon soda", "soft drink"], "popularity": 80, "addedAt": "2025-01-10" },
-    { "id": "tropicana-orange", "name": "Tropicana Orange Juice", "brand": "Tropicana", "categoryId": "beverages", "image": "/images/products/tropicana-orange.webp", "synonyms": ["juice", "orange juice"], "popularity": 70, "addedAt": "2025-03-02" },
-    { "id": "real-mixed-fruit", "name": "Real Mixed Fruit Juice", "brand": "Real", "categoryId": "beverages", "image": "/images/products/real-mixed-fruit.webp", "synonyms": ["juice", "fruit juice"], "popularity": 66, "addedAt": "2025-03-02" },
-    { "id": "bisleri", "name": "Bisleri Mineral Water", "brand": "Bisleri", "categoryId": "beverages", "image": "/images/products/bisleri.webp", "synonyms": ["water", "mineral water"], "popularity": 84, "addedAt": "2025-01-10" },
-    { "id": "red-bull", "name": "Red Bull Energy Drink", "brand": "Red Bull", "categoryId": "beverages", "image": "/images/products/red-bull.webp", "synonyms": ["energy drink"], "popularity": 62, "addedAt": "2026-11-20" },
-    { "id": "tata-tea-gold", "name": "Tata Tea Gold", "brand": "Tata", "categoryId": "beverages", "image": "/images/products/tata-tea-gold.webp", "synonyms": ["tea", "chai"], "popularity": 78, "addedAt": "2025-02-14" },
-    { "id": "nescafe-classic", "name": "Nescafé Classic Coffee", "brand": "Nescafé", "categoryId": "beverages", "image": "/images/products/nescafe-classic.webp", "synonyms": ["coffee", "instant coffee"], "popularity": 74, "addedAt": "2026-12-01" },
-
-    { "id": "lays-classic", "name": "Lay's Classic Salted Chips", "brand": "Lay's", "categoryId": "snacks", "image": "/images/products/lays-classic.webp", "synonyms": ["chips", "crisps", "lays"], "popularity": 92, "addedAt": "2025-01-10" },
-    { "id": "kurkure-masala", "name": "Kurkure Masala Munch", "brand": "Kurkure", "categoryId": "snacks", "image": "/images/products/kurkure-masala.webp", "synonyms": ["chips", "namkeen"], "popularity": 85, "addedAt": "2025-01-10" },
-    { "id": "haldirams-bhujia", "name": "Haldiram's Aloo Bhujia", "brand": "Haldiram's", "categoryId": "snacks", "image": "/images/products/haldirams-bhujia.webp", "synonyms": ["namkeen", "bhujia"], "popularity": 82, "addedAt": "2025-02-01" },
-    { "id": "oreo", "name": "Oreo Chocolate Cream Biscuits", "brand": "Cadbury", "categoryId": "snacks", "image": "/images/products/oreo.webp", "synonyms": ["biscuits", "cookies"], "popularity": 86, "addedAt": "2025-01-10" },
-    { "id": "parle-g", "name": "Parle-G Glucose Biscuits", "brand": "Parle", "categoryId": "snacks", "image": "/images/products/parle-g.webp", "synonyms": ["biscuits", "parle"], "popularity": 90, "addedAt": "2025-01-10" },
-    { "id": "dark-fantasy", "name": "Sunfeast Dark Fantasy Choco Fills", "brand": "Sunfeast", "categoryId": "snacks", "image": "/images/products/dark-fantasy.webp", "synonyms": ["biscuits", "cookies"], "popularity": 72, "addedAt": "2026-12-05" },
-    { "id": "maggi", "name": "Maggi 2-Minute Masala Noodles", "brand": "Nestlé", "categoryId": "snacks", "image": "/images/products/maggi.webp", "synonyms": ["noodles", "instant noodles"], "popularity": 94, "addedAt": "2025-01-10" },
-    { "id": "dairy-milk", "name": "Cadbury Dairy Milk Chocolate", "brand": "Cadbury", "categoryId": "snacks", "image": "/images/products/dairy-milk.webp", "synonyms": ["chocolate"], "popularity": 89, "addedAt": "2025-01-10" },
-
-    { "id": "amul-butter", "name": "Amul Salted Butter", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-butter.webp", "synonyms": ["butter"], "popularity": 87, "addedAt": "2025-01-10" },
-    { "id": "amul-taaza", "name": "Amul Taaza Toned Milk", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-taaza.webp", "synonyms": ["milk"], "popularity": 95, "addedAt": "2025-01-10" },
-    { "id": "mother-dairy-curd", "name": "Mother Dairy Classic Curd", "brand": "Mother Dairy", "categoryId": "dairy", "image": "/images/products/mother-dairy-curd.webp", "synonyms": ["curd", "dahi", "yogurt"], "popularity": 79, "addedAt": "2025-01-10" },
-    { "id": "amul-cheese-slices", "name": "Amul Cheese Slices", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-cheese-slices.webp", "synonyms": ["cheese"], "popularity": 68, "addedAt": "2025-04-11" },
-    { "id": "farm-eggs", "name": "Farm Fresh White Eggs", "brand": "Fairdeal Fresh", "categoryId": "dairy", "image": "/images/products/farm-eggs.webp", "synonyms": ["eggs", "anda"], "popularity": 83, "addedAt": "2025-01-10" },
-    { "id": "epigamia-greek-yogurt", "name": "Epigamia Greek Yogurt Blueberry", "brand": "Epigamia", "categoryId": "dairy", "image": "/images/products/epigamia-greek-yogurt.webp", "synonyms": ["yogurt", "greek yogurt"], "popularity": 58, "addedAt": "2026-12-10" },
-    { "id": "amul-paneer", "name": "Amul Fresh Paneer", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-paneer.webp", "synonyms": ["paneer", "cottage cheese"], "popularity": 76, "addedAt": "2025-01-10" },
-    { "id": "harvest-gold-bread", "name": "Harvest Gold White Bread", "brand": "Harvest Gold", "categoryId": "dairy", "image": "/images/products/harvest-gold-bread.webp", "synonyms": ["bread"], "popularity": 81, "addedAt": "2025-01-10" },
-
-    { "id": "aashirvaad-atta", "name": "Aashirvaad Whole Wheat Atta", "brand": "Aashirvaad", "categoryId": "staples", "image": "/images/products/aashirvaad-atta.webp", "synonyms": ["atta", "flour", "wheat flour"], "popularity": 88, "addedAt": "2025-01-10" },
-    { "id": "india-gate-basmati", "name": "India Gate Classic Basmati Rice", "brand": "India Gate", "categoryId": "staples", "image": "/images/products/india-gate-basmati.webp", "synonyms": ["rice", "basmati"], "popularity": 80, "addedAt": "2025-01-10" },
-    { "id": "fortune-sunflower-oil", "name": "Fortune Sunflower Oil", "brand": "Fortune", "categoryId": "staples", "image": "/images/products/fortune-sunflower-oil.webp", "synonyms": ["oil", "cooking oil"], "popularity": 77, "addedAt": "2025-01-10" },
-    { "id": "tata-salt", "name": "Tata Salt", "brand": "Tata", "categoryId": "staples", "image": "/images/products/tata-salt.webp", "synonyms": ["salt", "namak"], "popularity": 84, "addedAt": "2025-01-10" },
-    { "id": "tata-sampann-toor-dal", "name": "Tata Sampann Toor Dal", "brand": "Tata", "categoryId": "staples", "image": "/images/products/tata-sampann-toor-dal.webp", "synonyms": ["dal", "lentils", "arhar"], "popularity": 73, "addedAt": "2025-01-10" },
-    { "id": "madhur-sugar", "name": "Madhur Pure Sugar", "brand": "Madhur", "categoryId": "staples", "image": "/images/products/madhur-sugar.webp", "synonyms": ["sugar", "cheeni"], "popularity": 75, "addedAt": "2025-01-10" },
-    { "id": "kelloggs-corn-flakes", "name": "Kellogg's Corn Flakes", "brand": "Kellogg's", "categoryId": "staples", "image": "/images/products/kelloggs-corn-flakes.webp", "synonyms": ["cereal", "cornflakes", "breakfast"], "popularity": 69, "addedAt": "2026-11-28" },
-
-    { "id": "surf-excel", "name": "Surf Excel Easy Wash Detergent", "brand": "Surf Excel", "categoryId": "household", "image": "/images/products/surf-excel.webp", "synonyms": ["detergent", "washing powder"], "popularity": 82, "addedAt": "2025-01-10" },
-    { "id": "vim-gel", "name": "Vim Dishwash Gel Lemon", "brand": "Vim", "categoryId": "household", "image": "/images/products/vim-gel.webp", "synonyms": ["dishwash", "dish soap"], "popularity": 74, "addedAt": "2025-01-10" },
-    { "id": "harpic", "name": "Harpic Power Plus Toilet Cleaner", "brand": "Harpic", "categoryId": "household", "image": "/images/products/harpic.webp", "synonyms": ["toilet cleaner"], "popularity": 71, "addedAt": "2025-01-10" },
-    { "id": "lizol", "name": "Lizol Floor Cleaner Citrus", "brand": "Lizol", "categoryId": "household", "image": "/images/products/lizol.webp", "synonyms": ["floor cleaner", "disinfectant"], "popularity": 70, "addedAt": "2025-01-10" },
-    { "id": "origami-kitchen-towels", "name": "Origami Kitchen Towels", "brand": "Origami", "categoryId": "household", "image": "/images/products/origami-kitchen-towels.webp", "synonyms": ["tissue", "paper towels"], "popularity": 60, "addedAt": "2026-12-08" },
-    { "id": "good-knight-refill", "name": "Good Knight Gold Flash Refill", "brand": "Good Knight", "categoryId": "household", "image": "/images/products/good-knight-refill.webp", "synonyms": ["mosquito repellent"], "popularity": 64, "addedAt": "2025-01-10" },
-
-    { "id": "colgate-strong-teeth", "name": "Colgate Strong Teeth Toothpaste", "brand": "Colgate", "categoryId": "personal-care", "image": "/images/products/colgate-strong-teeth.webp", "synonyms": ["toothpaste"], "popularity": 85, "addedAt": "2025-01-10" },
-    { "id": "dove-soap", "name": "Dove Cream Beauty Bathing Bar", "brand": "Dove", "categoryId": "personal-care", "image": "/images/products/dove-soap.webp", "synonyms": ["soap", "bathing bar"], "popularity": 79, "addedAt": "2025-01-10" },
-    { "id": "head-shoulders", "name": "Head & Shoulders Anti-Dandruff Shampoo", "brand": "Head & Shoulders", "categoryId": "personal-care", "image": "/images/products/head-shoulders.webp", "synonyms": ["shampoo"], "popularity": 72, "addedAt": "2025-01-10" },
-    { "id": "dettol-handwash", "name": "Dettol Original Handwash", "brand": "Dettol", "categoryId": "personal-care", "image": "/images/products/dettol-handwash.webp", "synonyms": ["handwash", "hand soap"], "popularity": 76, "addedAt": "2025-01-10" },
-    { "id": "nivea-soft", "name": "Nivea Soft Moisturising Cream", "brand": "Nivea", "categoryId": "personal-care", "image": "/images/products/nivea-soft.webp", "synonyms": ["moisturiser", "cream", "lotion"], "popularity": 67, "addedAt": "2026-12-12" }
+    {"id": "coca-cola", "name": "Coca-Cola", "brand": "Coca-Cola", "categoryId": "beverages", "image": "/images/products/coca-cola.webp", "synonyms": ["coke", "cola", "soft drink"], "popularity": 96, "addedAt": "2025-01-10", "emoji": "🥤"},
+    {"id": "thums-up", "name": "Thums Up", "brand": "Coca-Cola", "categoryId": "beverages", "image": "/images/products/thums-up.webp", "synonyms": ["cola", "soft drink"], "popularity": 88, "addedAt": "2025-01-10", "emoji": "🥤"},
+    {"id": "sprite", "name": "Sprite", "brand": "Coca-Cola", "categoryId": "beverages", "image": "/images/products/sprite.webp", "synonyms": ["lemon soda", "soft drink"], "popularity": 80, "addedAt": "2025-01-10", "emoji": "🍋"},
+    {"id": "tropicana-orange", "name": "Tropicana Orange Juice", "brand": "Tropicana", "categoryId": "beverages", "image": "/images/products/tropicana-orange.webp", "synonyms": ["juice", "orange juice"], "popularity": 70, "addedAt": "2025-03-02", "emoji": "🍊"},
+    {"id": "real-mixed-fruit", "name": "Real Mixed Fruit Juice", "brand": "Real", "categoryId": "beverages", "image": "/images/products/real-mixed-fruit.webp", "synonyms": ["juice", "fruit juice"], "popularity": 66, "addedAt": "2025-03-02", "emoji": "🧃"},
+    {"id": "bisleri", "name": "Bisleri Mineral Water", "brand": "Bisleri", "categoryId": "beverages", "image": "/images/products/bisleri.webp", "synonyms": ["water", "mineral water"], "popularity": 84, "addedAt": "2025-01-10", "emoji": "💧"},
+    {"id": "red-bull", "name": "Red Bull Energy Drink", "brand": "Red Bull", "categoryId": "beverages", "image": "/images/products/red-bull.webp", "synonyms": ["energy drink"], "popularity": 62, "addedAt": "2026-11-20", "emoji": "⚡"},
+    {"id": "tata-tea-gold", "name": "Tata Tea Gold", "brand": "Tata", "categoryId": "beverages", "image": "/images/products/tata-tea-gold.webp", "synonyms": ["tea", "chai"], "popularity": 78, "addedAt": "2025-02-14", "emoji": "🍵"},
+    {"id": "nescafe-classic", "name": "Nescafé Classic Coffee", "brand": "Nescafé", "categoryId": "beverages", "image": "/images/products/nescafe-classic.webp", "synonyms": ["coffee", "instant coffee"], "popularity": 74, "addedAt": "2026-12-01", "emoji": "☕"},
+    {"id": "lays-classic", "name": "Lay's Classic Salted Chips", "brand": "Lay's", "categoryId": "snacks", "image": "/images/products/lays-classic.webp", "synonyms": ["chips", "crisps", "lays"], "popularity": 92, "addedAt": "2025-01-10", "emoji": "🥔"},
+    {"id": "kurkure-masala", "name": "Kurkure Masala Munch", "brand": "Kurkure", "categoryId": "snacks", "image": "/images/products/kurkure-masala.webp", "synonyms": ["chips", "namkeen"], "popularity": 85, "addedAt": "2025-01-10", "emoji": "🌶️"},
+    {"id": "haldirams-bhujia", "name": "Haldiram's Aloo Bhujia", "brand": "Haldiram's", "categoryId": "snacks", "image": "/images/products/haldirams-bhujia.webp", "synonyms": ["namkeen", "bhujia"], "popularity": 82, "addedAt": "2025-02-01", "emoji": "🥨"},
+    {"id": "oreo", "name": "Oreo Chocolate Cream Biscuits", "brand": "Cadbury", "categoryId": "snacks", "image": "/images/products/oreo.webp", "synonyms": ["biscuits", "cookies"], "popularity": 86, "addedAt": "2025-01-10", "emoji": "🍪"},
+    {"id": "parle-g", "name": "Parle-G Glucose Biscuits", "brand": "Parle", "categoryId": "snacks", "image": "/images/products/parle-g.webp", "synonyms": ["biscuits", "parle"], "popularity": 90, "addedAt": "2025-01-10", "emoji": "🍘"},
+    {"id": "dark-fantasy", "name": "Sunfeast Dark Fantasy Choco Fills", "brand": "Sunfeast", "categoryId": "snacks", "image": "/images/products/dark-fantasy.webp", "synonyms": ["biscuits", "cookies"], "popularity": 72, "addedAt": "2026-12-05", "emoji": "🍫"},
+    {"id": "maggi", "name": "Maggi 2-Minute Masala Noodles", "brand": "Nestlé", "categoryId": "snacks", "image": "/images/products/maggi.webp", "synonyms": ["noodles", "instant noodles"], "popularity": 94, "addedAt": "2025-01-10", "emoji": "🍜"},
+    {"id": "dairy-milk", "name": "Cadbury Dairy Milk Chocolate", "brand": "Cadbury", "categoryId": "snacks", "image": "/images/products/dairy-milk.webp", "synonyms": ["chocolate"], "popularity": 89, "addedAt": "2025-01-10", "emoji": "🍫"},
+    {"id": "amul-butter", "name": "Amul Salted Butter", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-butter.webp", "synonyms": ["butter"], "popularity": 87, "addedAt": "2025-01-10", "emoji": "🧈"},
+    {"id": "amul-taaza", "name": "Amul Taaza Toned Milk", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-taaza.webp", "synonyms": ["milk"], "popularity": 95, "addedAt": "2025-01-10", "emoji": "🥛"},
+    {"id": "mother-dairy-curd", "name": "Mother Dairy Classic Curd", "brand": "Mother Dairy", "categoryId": "dairy", "image": "/images/products/mother-dairy-curd.webp", "synonyms": ["curd", "dahi", "yogurt"], "popularity": 79, "addedAt": "2025-01-10", "emoji": "🥣"},
+    {"id": "amul-cheese-slices", "name": "Amul Cheese Slices", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-cheese-slices.webp", "synonyms": ["cheese"], "popularity": 68, "addedAt": "2025-04-11", "emoji": "🧀"},
+    {"id": "farm-eggs", "name": "Farm Fresh White Eggs", "brand": "Fairdeal Fresh", "categoryId": "dairy", "image": "/images/products/farm-eggs.webp", "synonyms": ["eggs", "anda"], "popularity": 83, "addedAt": "2025-01-10", "emoji": "🥚"},
+    {"id": "epigamia-greek-yogurt", "name": "Epigamia Greek Yogurt Blueberry", "brand": "Epigamia", "categoryId": "dairy", "image": "/images/products/epigamia-greek-yogurt.webp", "synonyms": ["yogurt", "greek yogurt"], "popularity": 58, "addedAt": "2026-12-10", "emoji": "🫐"},
+    {"id": "amul-paneer", "name": "Amul Fresh Paneer", "brand": "Amul", "categoryId": "dairy", "image": "/images/products/amul-paneer.webp", "synonyms": ["paneer", "cottage cheese"], "popularity": 76, "addedAt": "2025-01-10", "emoji": "🧊"},
+    {"id": "harvest-gold-bread", "name": "Harvest Gold White Bread", "brand": "Harvest Gold", "categoryId": "dairy", "image": "/images/products/harvest-gold-bread.webp", "synonyms": ["bread"], "popularity": 81, "addedAt": "2025-01-10", "emoji": "🍞"},
+    {"id": "aashirvaad-atta", "name": "Aashirvaad Whole Wheat Atta", "brand": "Aashirvaad", "categoryId": "staples", "image": "/images/products/aashirvaad-atta.webp", "synonyms": ["atta", "flour", "wheat flour"], "popularity": 88, "addedAt": "2025-01-10", "emoji": "🌾"},
+    {"id": "india-gate-basmati", "name": "India Gate Classic Basmati Rice", "brand": "India Gate", "categoryId": "staples", "image": "/images/products/india-gate-basmati.webp", "synonyms": ["rice", "basmati"], "popularity": 80, "addedAt": "2025-01-10", "emoji": "🍚"},
+    {"id": "fortune-sunflower-oil", "name": "Fortune Sunflower Oil", "brand": "Fortune", "categoryId": "staples", "image": "/images/products/fortune-sunflower-oil.webp", "synonyms": ["oil", "cooking oil"], "popularity": 77, "addedAt": "2025-01-10", "emoji": "🌻"},
+    {"id": "tata-salt", "name": "Tata Salt", "brand": "Tata", "categoryId": "staples", "image": "/images/products/tata-salt.webp", "synonyms": ["salt", "namak"], "popularity": 84, "addedAt": "2025-01-10", "emoji": "🧂"},
+    {"id": "tata-sampann-toor-dal", "name": "Tata Sampann Toor Dal", "brand": "Tata", "categoryId": "staples", "image": "/images/products/tata-sampann-toor-dal.webp", "synonyms": ["dal", "lentils", "arhar"], "popularity": 73, "addedAt": "2025-01-10", "emoji": "🫘"},
+    {"id": "madhur-sugar", "name": "Madhur Pure Sugar", "brand": "Madhur", "categoryId": "staples", "image": "/images/products/madhur-sugar.webp", "synonyms": ["sugar", "cheeni"], "popularity": 75, "addedAt": "2025-01-10", "emoji": "🍬"},
+    {"id": "kelloggs-corn-flakes", "name": "Kellogg's Corn Flakes", "brand": "Kellogg's", "categoryId": "staples", "image": "/images/products/kelloggs-corn-flakes.webp", "synonyms": ["cereal", "cornflakes", "breakfast"], "popularity": 69, "addedAt": "2026-11-28", "emoji": "🥣"},
+    {"id": "surf-excel", "name": "Surf Excel Easy Wash Detergent", "brand": "Surf Excel", "categoryId": "household", "image": "/images/products/surf-excel.webp", "synonyms": ["detergent", "washing powder"], "popularity": 82, "addedAt": "2025-01-10", "emoji": "🫧"},
+    {"id": "vim-gel", "name": "Vim Dishwash Gel Lemon", "brand": "Vim", "categoryId": "household", "image": "/images/products/vim-gel.webp", "synonyms": ["dishwash", "dish soap"], "popularity": 74, "addedAt": "2025-01-10", "emoji": "🍋"},
+    {"id": "harpic", "name": "Harpic Power Plus Toilet Cleaner", "brand": "Harpic", "categoryId": "household", "image": "/images/products/harpic.webp", "synonyms": ["toilet cleaner"], "popularity": 71, "addedAt": "2025-01-10", "emoji": "🚽"},
+    {"id": "lizol", "name": "Lizol Floor Cleaner Citrus", "brand": "Lizol", "categoryId": "household", "image": "/images/products/lizol.webp", "synonyms": ["floor cleaner", "disinfectant"], "popularity": 70, "addedAt": "2025-01-10", "emoji": "🧽"},
+    {"id": "origami-kitchen-towels", "name": "Origami Kitchen Towels", "brand": "Origami", "categoryId": "household", "image": "/images/products/origami-kitchen-towels.webp", "synonyms": ["tissue", "paper towels"], "popularity": 60, "addedAt": "2026-12-08", "emoji": "🧻"},
+    {"id": "good-knight-refill", "name": "Good Knight Gold Flash Refill", "brand": "Good Knight", "categoryId": "household", "image": "/images/products/good-knight-refill.webp", "synonyms": ["mosquito repellent"], "popularity": 64, "addedAt": "2025-01-10", "emoji": "🦟"},
+    {"id": "colgate-strong-teeth", "name": "Colgate Strong Teeth Toothpaste", "brand": "Colgate", "categoryId": "personal-care", "image": "/images/products/colgate-strong-teeth.webp", "synonyms": ["toothpaste"], "popularity": 85, "addedAt": "2025-01-10", "emoji": "🪥"},
+    {"id": "dove-soap", "name": "Dove Cream Beauty Bathing Bar", "brand": "Dove", "categoryId": "personal-care", "image": "/images/products/dove-soap.webp", "synonyms": ["soap", "bathing bar"], "popularity": 79, "addedAt": "2025-01-10", "emoji": "🧼"},
+    {"id": "head-shoulders", "name": "Head & Shoulders Anti-Dandruff Shampoo", "brand": "Head & Shoulders", "categoryId": "personal-care", "image": "/images/products/head-shoulders.webp", "synonyms": ["shampoo"], "popularity": 72, "addedAt": "2025-01-10", "emoji": "🧴"},
+    {"id": "dettol-handwash", "name": "Dettol Original Handwash", "brand": "Dettol", "categoryId": "personal-care", "image": "/images/products/dettol-handwash.webp", "synonyms": ["handwash", "hand soap"], "popularity": 76, "addedAt": "2025-01-10", "emoji": "🧴"},
+    {"id": "nivea-soft", "name": "Nivea Soft Moisturising Cream", "brand": "Nivea", "categoryId": "personal-care", "image": "/images/products/nivea-soft.webp", "synonyms": ["moisturiser", "cream", "lotion"], "popularity": 67, "addedAt": "2026-12-12", "emoji": "🫙"}
   ],
   "variants": [
-    { "id": "coca-cola-300ml", "productId": "coca-cola", "label": "300 ml", "packSize": 1, "mrp": 4000, "sellingPrice": 4000, "outOfStock": false },
-    { "id": "coca-cola-750ml", "productId": "coca-cola", "label": "750 ml", "packSize": 1, "mrp": 4500, "sellingPrice": 4200, "outOfStock": false },
-    { "id": "coca-cola-2l", "productId": "coca-cola", "label": "2 L", "packSize": 1, "mrp": 10000, "sellingPrice": 9500, "outOfStock": true },
-    { "id": "coca-cola-750ml-x6", "productId": "coca-cola", "label": "750 ml × 6", "packSize": 6, "mrp": 27000, "sellingPrice": 22900, "outOfStock": false },
-
-    { "id": "thums-up-750ml", "productId": "thums-up", "label": "750 ml", "packSize": 1, "mrp": 4500, "sellingPrice": 4500, "outOfStock": false },
-    { "id": "thums-up-2l", "productId": "thums-up", "label": "2 L", "packSize": 1, "mrp": 10000, "sellingPrice": 9000, "outOfStock": false },
-
-    { "id": "sprite-750ml", "productId": "sprite", "label": "750 ml", "packSize": 1, "mrp": 4500, "sellingPrice": 4200, "outOfStock": false },
-    { "id": "sprite-2l", "productId": "sprite", "label": "2 L", "packSize": 1, "mrp": 10000, "sellingPrice": 10000, "outOfStock": false },
-
-    { "id": "tropicana-orange-1l", "productId": "tropicana-orange", "label": "1 L", "packSize": 1, "mrp": 13000, "sellingPrice": 13000, "outOfStock": true },
-    { "id": "tropicana-orange-200ml", "productId": "tropicana-orange", "label": "200 ml", "packSize": 1, "mrp": 2500, "sellingPrice": 2500, "outOfStock": true },
-
-    { "id": "real-mixed-fruit-1l", "productId": "real-mixed-fruit", "label": "1 L", "packSize": 1, "mrp": 12500, "sellingPrice": 11000, "outOfStock": false },
-
-    { "id": "bisleri-1l", "productId": "bisleri", "label": "1 L", "packSize": 1, "mrp": 2000, "sellingPrice": 2000, "outOfStock": false },
-    { "id": "bisleri-1l-x12", "productId": "bisleri", "label": "1 L × 12", "packSize": 12, "mrp": 24000, "sellingPrice": 19900, "outOfStock": false },
-
-    { "id": "red-bull-250ml", "productId": "red-bull", "label": "250 ml", "packSize": 1, "mrp": 12500, "sellingPrice": 12500, "outOfStock": false },
-    { "id": "red-bull-250ml-x4", "productId": "red-bull", "label": "250 ml × 4", "packSize": 4, "mrp": 50000, "sellingPrice": 44900, "outOfStock": false },
-
-    { "id": "tata-tea-gold-500g", "productId": "tata-tea-gold", "label": "500 g", "packSize": 1, "mrp": 32000, "sellingPrice": 28500, "outOfStock": false },
-    { "id": "tata-tea-gold-1kg", "productId": "tata-tea-gold", "label": "1 kg", "packSize": 1, "mrp": 61000, "sellingPrice": 61000, "outOfStock": false },
-
-    { "id": "nescafe-classic-50g", "productId": "nescafe-classic", "label": "50 g", "packSize": 1, "mrp": 19000, "sellingPrice": 17500, "outOfStock": false },
-    { "id": "nescafe-classic-100g", "productId": "nescafe-classic", "label": "100 g", "packSize": 1, "mrp": 36000, "sellingPrice": 36000, "outOfStock": false },
-
-    { "id": "lays-classic-52g", "productId": "lays-classic", "label": "52 g", "packSize": 1, "mrp": 2000, "sellingPrice": 2000, "outOfStock": false },
-    { "id": "lays-classic-52g-x5", "productId": "lays-classic", "label": "52 g × 5", "packSize": 5, "mrp": 10000, "sellingPrice": 9000, "outOfStock": true },
-
-    { "id": "kurkure-masala-75g", "productId": "kurkure-masala", "label": "75 g", "packSize": 1, "mrp": 2000, "sellingPrice": 2000, "outOfStock": false },
-
-    { "id": "haldirams-bhujia-400g", "productId": "haldirams-bhujia", "label": "400 g", "packSize": 1, "mrp": 11500, "sellingPrice": 9900, "outOfStock": false },
-    { "id": "haldirams-bhujia-1kg", "productId": "haldirams-bhujia", "label": "1 kg", "packSize": 1, "mrp": 25000, "sellingPrice": 25000, "outOfStock": false },
-
-    { "id": "oreo-120g", "productId": "oreo", "label": "120 g", "packSize": 1, "mrp": 3500, "sellingPrice": 3000, "outOfStock": false },
-    { "id": "oreo-120g-x4", "productId": "oreo", "label": "120 g × 4", "packSize": 4, "mrp": 14000, "sellingPrice": 11500, "outOfStock": false },
-
-    { "id": "parle-g-250g", "productId": "parle-g", "label": "250 g", "packSize": 1, "mrp": 2500, "sellingPrice": 2500, "outOfStock": false },
-    { "id": "parle-g-800g", "productId": "parle-g", "label": "800 g", "packSize": 1, "mrp": 8000, "sellingPrice": 7200, "outOfStock": false },
-
-    { "id": "dark-fantasy-75g", "productId": "dark-fantasy", "label": "75 g", "packSize": 1, "mrp": 4000, "sellingPrice": 4000, "outOfStock": false },
-
-    { "id": "maggi-70g", "productId": "maggi", "label": "70 g", "packSize": 1, "mrp": 1400, "sellingPrice": 1400, "outOfStock": false },
-    { "id": "maggi-70g-x12", "productId": "maggi", "label": "70 g × 12", "packSize": 12, "mrp": 16800, "sellingPrice": 14400, "outOfStock": false },
-
-    { "id": "dairy-milk-50g", "productId": "dairy-milk", "label": "50 g", "packSize": 1, "mrp": 5000, "sellingPrice": 5000, "outOfStock": false },
-    { "id": "dairy-milk-50g-x5", "productId": "dairy-milk", "label": "50 g × 5", "packSize": 5, "mrp": 25000, "sellingPrice": 21500, "outOfStock": false },
-
-    { "id": "amul-butter-100g", "productId": "amul-butter", "label": "100 g", "packSize": 1, "mrp": 6000, "sellingPrice": 6000, "outOfStock": false },
-    { "id": "amul-butter-500g", "productId": "amul-butter", "label": "500 g", "packSize": 1, "mrp": 28500, "sellingPrice": 28500, "outOfStock": true },
-
-    { "id": "amul-taaza-500ml", "productId": "amul-taaza", "label": "500 ml", "packSize": 1, "mrp": 2800, "sellingPrice": 2800, "outOfStock": false },
-    { "id": "amul-taaza-1l", "productId": "amul-taaza", "label": "1 L", "packSize": 1, "mrp": 5600, "sellingPrice": 5600, "outOfStock": false },
-
-    { "id": "mother-dairy-curd-400g", "productId": "mother-dairy-curd", "label": "400 g", "packSize": 1, "mrp": 5000, "sellingPrice": 5000, "outOfStock": false },
-    { "id": "mother-dairy-curd-1kg", "productId": "mother-dairy-curd", "label": "1 kg", "packSize": 1, "mrp": 11000, "sellingPrice": 9900, "outOfStock": false },
-
-    { "id": "amul-cheese-slices-200g", "productId": "amul-cheese-slices", "label": "200 g", "packSize": 1, "mrp": 15000, "sellingPrice": 13500, "outOfStock": false },
-
-    { "id": "farm-eggs-6", "productId": "farm-eggs", "label": "6 pcs", "packSize": 1, "mrp": 5400, "sellingPrice": 5400, "outOfStock": false },
-    { "id": "farm-eggs-12", "productId": "farm-eggs", "label": "12 pcs", "packSize": 1, "mrp": 10500, "sellingPrice": 9600, "outOfStock": false },
-    { "id": "farm-eggs-30", "productId": "farm-eggs", "label": "30 pcs", "packSize": 1, "mrp": 26000, "sellingPrice": 21500, "outOfStock": false },
-
-    { "id": "epigamia-greek-yogurt-90g", "productId": "epigamia-greek-yogurt", "label": "90 g", "packSize": 1, "mrp": 5000, "sellingPrice": 4500, "outOfStock": false },
-
-    { "id": "amul-paneer-200g", "productId": "amul-paneer", "label": "200 g", "packSize": 1, "mrp": 9000, "sellingPrice": 9000, "outOfStock": false },
-
-    { "id": "harvest-gold-bread-400g", "productId": "harvest-gold-bread", "label": "400 g", "packSize": 1, "mrp": 5000, "sellingPrice": 5000, "outOfStock": false },
-
-    { "id": "aashirvaad-atta-5kg", "productId": "aashirvaad-atta", "label": "5 kg", "packSize": 1, "mrp": 29000, "sellingPrice": 26500, "outOfStock": false },
-    { "id": "aashirvaad-atta-10kg", "productId": "aashirvaad-atta", "label": "10 kg", "packSize": 1, "mrp": 56000, "sellingPrice": 49900, "outOfStock": false },
-
-    { "id": "india-gate-basmati-1kg", "productId": "india-gate-basmati", "label": "1 kg", "packSize": 1, "mrp": 21000, "sellingPrice": 17900, "outOfStock": false },
-    { "id": "india-gate-basmati-5kg", "productId": "india-gate-basmati", "label": "5 kg", "packSize": 1, "mrp": 99900, "sellingPrice": 84900, "outOfStock": false },
-
-    { "id": "fortune-sunflower-oil-1l", "productId": "fortune-sunflower-oil", "label": "1 L", "packSize": 1, "mrp": 17500, "sellingPrice": 15500, "outOfStock": false },
-    { "id": "fortune-sunflower-oil-5l", "productId": "fortune-sunflower-oil", "label": "5 L", "packSize": 1, "mrp": 85000, "sellingPrice": 74900, "outOfStock": false },
-
-    { "id": "tata-salt-1kg", "productId": "tata-salt", "label": "1 kg", "packSize": 1, "mrp": 2800, "sellingPrice": 2800, "outOfStock": false },
-
-    { "id": "tata-sampann-toor-dal-1kg", "productId": "tata-sampann-toor-dal", "label": "1 kg", "packSize": 1, "mrp": 19900, "sellingPrice": 16900, "outOfStock": false },
-
-    { "id": "madhur-sugar-1kg", "productId": "madhur-sugar", "label": "1 kg", "packSize": 1, "mrp": 6000, "sellingPrice": 5600, "outOfStock": false },
-
-    { "id": "kelloggs-corn-flakes-475g", "productId": "kelloggs-corn-flakes", "label": "475 g", "packSize": 1, "mrp": 21000, "sellingPrice": 18900, "outOfStock": false },
-
-    { "id": "surf-excel-1kg", "productId": "surf-excel", "label": "1 kg", "packSize": 1, "mrp": 14000, "sellingPrice": 12600, "outOfStock": false },
-    { "id": "surf-excel-4kg", "productId": "surf-excel", "label": "4 kg", "packSize": 1, "mrp": 56000, "sellingPrice": 47500, "outOfStock": false },
-
-    { "id": "vim-gel-500ml", "productId": "vim-gel", "label": "500 ml", "packSize": 1, "mrp": 11500, "sellingPrice": 10500, "outOfStock": false },
-
-    { "id": "harpic-500ml", "productId": "harpic", "label": "500 ml", "packSize": 1, "mrp": 9900, "sellingPrice": 9900, "outOfStock": false },
-    { "id": "harpic-500ml-x3", "productId": "harpic", "label": "500 ml × 3", "packSize": 3, "mrp": 29700, "sellingPrice": 24900, "outOfStock": false },
-
-    { "id": "lizol-975ml", "productId": "lizol", "label": "975 ml", "packSize": 1, "mrp": 22900, "sellingPrice": 19900, "outOfStock": false },
-
-    { "id": "origami-kitchen-towels-2", "productId": "origami-kitchen-towels", "label": "2 rolls", "packSize": 1, "mrp": 15000, "sellingPrice": 15000, "outOfStock": false },
-
-    { "id": "good-knight-refill-45ml", "productId": "good-knight-refill", "label": "45 ml", "packSize": 1, "mrp": 8500, "sellingPrice": 8500, "outOfStock": false },
-
-    { "id": "colgate-strong-teeth-200g", "productId": "colgate-strong-teeth", "label": "200 g", "packSize": 1, "mrp": 12000, "sellingPrice": 10800, "outOfStock": false },
-    { "id": "colgate-strong-teeth-200g-x2", "productId": "colgate-strong-teeth", "label": "200 g × 2", "packSize": 2, "mrp": 24000, "sellingPrice": 19900, "outOfStock": false },
-
-    { "id": "dove-soap-100g", "productId": "dove-soap", "label": "100 g", "packSize": 1, "mrp": 6500, "sellingPrice": 6500, "outOfStock": false },
-    { "id": "dove-soap-100g-x4", "productId": "dove-soap", "label": "100 g × 4", "packSize": 4, "mrp": 26000, "sellingPrice": 21900, "outOfStock": false },
-
-    { "id": "head-shoulders-340ml", "productId": "head-shoulders", "label": "340 ml", "packSize": 1, "mrp": 41000, "sellingPrice": 36900, "outOfStock": false },
-
-    { "id": "dettol-handwash-200ml", "productId": "dettol-handwash", "label": "200 ml", "packSize": 1, "mrp": 9900, "sellingPrice": 9900, "outOfStock": false },
-    { "id": "dettol-handwash-750ml", "productId": "dettol-handwash", "label": "750 ml refill", "packSize": 1, "mrp": 19900, "sellingPrice": 17900, "outOfStock": false },
-
-    { "id": "nivea-soft-100ml", "productId": "nivea-soft", "label": "100 ml", "packSize": 1, "mrp": 19500, "sellingPrice": 19500, "outOfStock": false }
+    {"id": "coca-cola-300ml", "productId": "coca-cola", "label": "300 ml", "packSize": 1, "mrp": 4000, "sellingPrice": 4000, "outOfStock": false},
+    {"id": "coca-cola-750ml", "productId": "coca-cola", "label": "750 ml", "packSize": 1, "mrp": 4500, "sellingPrice": 4200, "outOfStock": false},
+    {"id": "coca-cola-2l", "productId": "coca-cola", "label": "2 L", "packSize": 1, "mrp": 10000, "sellingPrice": 9500, "outOfStock": true},
+    {"id": "coca-cola-750ml-x6", "productId": "coca-cola", "label": "750 ml × 6", "packSize": 6, "mrp": 27000, "sellingPrice": 22900, "outOfStock": false},
+    {"id": "thums-up-750ml", "productId": "thums-up", "label": "750 ml", "packSize": 1, "mrp": 4500, "sellingPrice": 4500, "outOfStock": false},
+    {"id": "thums-up-2l", "productId": "thums-up", "label": "2 L", "packSize": 1, "mrp": 10000, "sellingPrice": 9000, "outOfStock": false},
+    {"id": "sprite-750ml", "productId": "sprite", "label": "750 ml", "packSize": 1, "mrp": 4500, "sellingPrice": 4200, "outOfStock": false},
+    {"id": "sprite-2l", "productId": "sprite", "label": "2 L", "packSize": 1, "mrp": 10000, "sellingPrice": 10000, "outOfStock": false},
+    {"id": "tropicana-orange-1l", "productId": "tropicana-orange", "label": "1 L", "packSize": 1, "mrp": 13000, "sellingPrice": 13000, "outOfStock": true},
+    {"id": "tropicana-orange-200ml", "productId": "tropicana-orange", "label": "200 ml", "packSize": 1, "mrp": 2500, "sellingPrice": 2500, "outOfStock": true},
+    {"id": "real-mixed-fruit-1l", "productId": "real-mixed-fruit", "label": "1 L", "packSize": 1, "mrp": 12500, "sellingPrice": 11000, "outOfStock": false},
+    {"id": "bisleri-1l", "productId": "bisleri", "label": "1 L", "packSize": 1, "mrp": 2000, "sellingPrice": 2000, "outOfStock": false},
+    {"id": "bisleri-1l-x12", "productId": "bisleri", "label": "1 L × 12", "packSize": 12, "mrp": 24000, "sellingPrice": 19900, "outOfStock": false},
+    {"id": "red-bull-250ml", "productId": "red-bull", "label": "250 ml", "packSize": 1, "mrp": 12500, "sellingPrice": 12500, "outOfStock": false},
+    {"id": "red-bull-250ml-x4", "productId": "red-bull", "label": "250 ml × 4", "packSize": 4, "mrp": 50000, "sellingPrice": 44900, "outOfStock": false},
+    {"id": "tata-tea-gold-500g", "productId": "tata-tea-gold", "label": "500 g", "packSize": 1, "mrp": 32000, "sellingPrice": 28500, "outOfStock": false},
+    {"id": "tata-tea-gold-1kg", "productId": "tata-tea-gold", "label": "1 kg", "packSize": 1, "mrp": 61000, "sellingPrice": 61000, "outOfStock": false},
+    {"id": "nescafe-classic-50g", "productId": "nescafe-classic", "label": "50 g", "packSize": 1, "mrp": 19000, "sellingPrice": 17500, "outOfStock": false},
+    {"id": "nescafe-classic-100g", "productId": "nescafe-classic", "label": "100 g", "packSize": 1, "mrp": 36000, "sellingPrice": 36000, "outOfStock": false},
+    {"id": "lays-classic-52g", "productId": "lays-classic", "label": "52 g", "packSize": 1, "mrp": 2000, "sellingPrice": 2000, "outOfStock": false},
+    {"id": "lays-classic-52g-x5", "productId": "lays-classic", "label": "52 g × 5", "packSize": 5, "mrp": 10000, "sellingPrice": 9000, "outOfStock": true},
+    {"id": "kurkure-masala-75g", "productId": "kurkure-masala", "label": "75 g", "packSize": 1, "mrp": 2000, "sellingPrice": 2000, "outOfStock": false},
+    {"id": "haldirams-bhujia-400g", "productId": "haldirams-bhujia", "label": "400 g", "packSize": 1, "mrp": 11500, "sellingPrice": 9900, "outOfStock": false},
+    {"id": "haldirams-bhujia-1kg", "productId": "haldirams-bhujia", "label": "1 kg", "packSize": 1, "mrp": 25000, "sellingPrice": 25000, "outOfStock": false},
+    {"id": "oreo-120g", "productId": "oreo", "label": "120 g", "packSize": 1, "mrp": 3500, "sellingPrice": 3000, "outOfStock": false},
+    {"id": "oreo-120g-x4", "productId": "oreo", "label": "120 g × 4", "packSize": 4, "mrp": 14000, "sellingPrice": 11500, "outOfStock": false},
+    {"id": "parle-g-250g", "productId": "parle-g", "label": "250 g", "packSize": 1, "mrp": 2500, "sellingPrice": 2500, "outOfStock": false},
+    {"id": "parle-g-800g", "productId": "parle-g", "label": "800 g", "packSize": 1, "mrp": 8000, "sellingPrice": 7200, "outOfStock": false},
+    {"id": "dark-fantasy-75g", "productId": "dark-fantasy", "label": "75 g", "packSize": 1, "mrp": 4000, "sellingPrice": 4000, "outOfStock": false},
+    {"id": "maggi-70g", "productId": "maggi", "label": "70 g", "packSize": 1, "mrp": 1400, "sellingPrice": 1400, "outOfStock": false},
+    {"id": "maggi-70g-x12", "productId": "maggi", "label": "70 g × 12", "packSize": 12, "mrp": 16800, "sellingPrice": 14400, "outOfStock": false},
+    {"id": "dairy-milk-50g", "productId": "dairy-milk", "label": "50 g", "packSize": 1, "mrp": 5000, "sellingPrice": 5000, "outOfStock": false},
+    {"id": "dairy-milk-50g-x5", "productId": "dairy-milk", "label": "50 g × 5", "packSize": 5, "mrp": 25000, "sellingPrice": 21500, "outOfStock": false},
+    {"id": "amul-butter-100g", "productId": "amul-butter", "label": "100 g", "packSize": 1, "mrp": 6000, "sellingPrice": 6000, "outOfStock": false},
+    {"id": "amul-butter-500g", "productId": "amul-butter", "label": "500 g", "packSize": 1, "mrp": 28500, "sellingPrice": 28500, "outOfStock": true},
+    {"id": "amul-taaza-500ml", "productId": "amul-taaza", "label": "500 ml", "packSize": 1, "mrp": 2800, "sellingPrice": 2800, "outOfStock": false},
+    {"id": "amul-taaza-1l", "productId": "amul-taaza", "label": "1 L", "packSize": 1, "mrp": 5600, "sellingPrice": 5600, "outOfStock": false},
+    {"id": "mother-dairy-curd-400g", "productId": "mother-dairy-curd", "label": "400 g", "packSize": 1, "mrp": 5000, "sellingPrice": 5000, "outOfStock": false},
+    {"id": "mother-dairy-curd-1kg", "productId": "mother-dairy-curd", "label": "1 kg", "packSize": 1, "mrp": 11000, "sellingPrice": 9900, "outOfStock": false},
+    {"id": "amul-cheese-slices-200g", "productId": "amul-cheese-slices", "label": "200 g", "packSize": 1, "mrp": 15000, "sellingPrice": 13500, "outOfStock": false},
+    {"id": "farm-eggs-6", "productId": "farm-eggs", "label": "6 pcs", "packSize": 1, "mrp": 5400, "sellingPrice": 5400, "outOfStock": false},
+    {"id": "farm-eggs-12", "productId": "farm-eggs", "label": "12 pcs", "packSize": 1, "mrp": 10500, "sellingPrice": 9600, "outOfStock": false},
+    {"id": "farm-eggs-30", "productId": "farm-eggs", "label": "30 pcs", "packSize": 1, "mrp": 26000, "sellingPrice": 21500, "outOfStock": false},
+    {"id": "epigamia-greek-yogurt-90g", "productId": "epigamia-greek-yogurt", "label": "90 g", "packSize": 1, "mrp": 5000, "sellingPrice": 4500, "outOfStock": false},
+    {"id": "amul-paneer-200g", "productId": "amul-paneer", "label": "200 g", "packSize": 1, "mrp": 9000, "sellingPrice": 9000, "outOfStock": false},
+    {"id": "harvest-gold-bread-400g", "productId": "harvest-gold-bread", "label": "400 g", "packSize": 1, "mrp": 5000, "sellingPrice": 5000, "outOfStock": false},
+    {"id": "aashirvaad-atta-5kg", "productId": "aashirvaad-atta", "label": "5 kg", "packSize": 1, "mrp": 29000, "sellingPrice": 26500, "outOfStock": false},
+    {"id": "aashirvaad-atta-10kg", "productId": "aashirvaad-atta", "label": "10 kg", "packSize": 1, "mrp": 56000, "sellingPrice": 49900, "outOfStock": false},
+    {"id": "india-gate-basmati-1kg", "productId": "india-gate-basmati", "label": "1 kg", "packSize": 1, "mrp": 21000, "sellingPrice": 17900, "outOfStock": false},
+    {"id": "india-gate-basmati-5kg", "productId": "india-gate-basmati", "label": "5 kg", "packSize": 1, "mrp": 99900, "sellingPrice": 84900, "outOfStock": false},
+    {"id": "fortune-sunflower-oil-1l", "productId": "fortune-sunflower-oil", "label": "1 L", "packSize": 1, "mrp": 17500, "sellingPrice": 15500, "outOfStock": false},
+    {"id": "fortune-sunflower-oil-5l", "productId": "fortune-sunflower-oil", "label": "5 L", "packSize": 1, "mrp": 85000, "sellingPrice": 74900, "outOfStock": false},
+    {"id": "tata-salt-1kg", "productId": "tata-salt", "label": "1 kg", "packSize": 1, "mrp": 2800, "sellingPrice": 2800, "outOfStock": false},
+    {"id": "tata-sampann-toor-dal-1kg", "productId": "tata-sampann-toor-dal", "label": "1 kg", "packSize": 1, "mrp": 19900, "sellingPrice": 16900, "outOfStock": false},
+    {"id": "madhur-sugar-1kg", "productId": "madhur-sugar", "label": "1 kg", "packSize": 1, "mrp": 6000, "sellingPrice": 5600, "outOfStock": false},
+    {"id": "kelloggs-corn-flakes-475g", "productId": "kelloggs-corn-flakes", "label": "475 g", "packSize": 1, "mrp": 21000, "sellingPrice": 18900, "outOfStock": false},
+    {"id": "surf-excel-1kg", "productId": "surf-excel", "label": "1 kg", "packSize": 1, "mrp": 14000, "sellingPrice": 12600, "outOfStock": false},
+    {"id": "surf-excel-4kg", "productId": "surf-excel", "label": "4 kg", "packSize": 1, "mrp": 56000, "sellingPrice": 47500, "outOfStock": false},
+    {"id": "vim-gel-500ml", "productId": "vim-gel", "label": "500 ml", "packSize": 1, "mrp": 11500, "sellingPrice": 10500, "outOfStock": false},
+    {"id": "harpic-500ml", "productId": "harpic", "label": "500 ml", "packSize": 1, "mrp": 9900, "sellingPrice": 9900, "outOfStock": false},
+    {"id": "harpic-500ml-x3", "productId": "harpic", "label": "500 ml × 3", "packSize": 3, "mrp": 29700, "sellingPrice": 24900, "outOfStock": false},
+    {"id": "lizol-975ml", "productId": "lizol", "label": "975 ml", "packSize": 1, "mrp": 22900, "sellingPrice": 19900, "outOfStock": false},
+    {"id": "origami-kitchen-towels-2", "productId": "origami-kitchen-towels", "label": "2 rolls", "packSize": 1, "mrp": 15000, "sellingPrice": 15000, "outOfStock": false},
+    {"id": "good-knight-refill-45ml", "productId": "good-knight-refill", "label": "45 ml", "packSize": 1, "mrp": 8500, "sellingPrice": 8500, "outOfStock": false},
+    {"id": "colgate-strong-teeth-200g", "productId": "colgate-strong-teeth", "label": "200 g", "packSize": 1, "mrp": 12000, "sellingPrice": 10800, "outOfStock": false},
+    {"id": "colgate-strong-teeth-200g-x2", "productId": "colgate-strong-teeth", "label": "200 g × 2", "packSize": 2, "mrp": 24000, "sellingPrice": 19900, "outOfStock": false},
+    {"id": "dove-soap-100g", "productId": "dove-soap", "label": "100 g", "packSize": 1, "mrp": 6500, "sellingPrice": 6500, "outOfStock": false},
+    {"id": "dove-soap-100g-x4", "productId": "dove-soap", "label": "100 g × 4", "packSize": 4, "mrp": 26000, "sellingPrice": 21900, "outOfStock": false},
+    {"id": "head-shoulders-340ml", "productId": "head-shoulders", "label": "340 ml", "packSize": 1, "mrp": 41000, "sellingPrice": 36900, "outOfStock": false},
+    {"id": "dettol-handwash-200ml", "productId": "dettol-handwash", "label": "200 ml", "packSize": 1, "mrp": 9900, "sellingPrice": 9900, "outOfStock": false},
+    {"id": "dettol-handwash-750ml", "productId": "dettol-handwash", "label": "750 ml refill", "packSize": 1, "mrp": 19900, "sellingPrice": 17900, "outOfStock": false},
+    {"id": "nivea-soft-100ml", "productId": "nivea-soft", "label": "100 ml", "packSize": 1, "mrp": 19500, "sellingPrice": 19500, "outOfStock": false}
   ]
 }

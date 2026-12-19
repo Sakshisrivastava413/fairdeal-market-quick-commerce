@@ -6,6 +6,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "dev:web": "pnpm --filter @fairdeal/web dev",
+    "build:web": "pnpm --filter @fairdeal/web build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   }

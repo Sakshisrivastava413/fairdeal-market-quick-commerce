@@ -11,6 +11,10 @@ export interface Category {
   id: string;
   name: string;
   image: string;
+  /** Placeholder artwork until real photography is added. */
+  emoji: string;
+  /** Soft background colour for this category's cards. */
+  tint: string;
 }
 
 export interface Product {
@@ -19,6 +23,8 @@ export interface Product {
   brand: string;
   categoryId: string;
   image: string;
+  /** Placeholder artwork until real photography is added. */
+  emoji: string;
   /** Extra search terms, e.g. "coke" for Coca-Cola. */
   synonyms: string[];
   /** 0–100, drives the "trending" source. */

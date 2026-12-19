@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/*
+ * Values come from packages/shared/src/tokens.ts, emitted as --fd-* CSS variables
+ * by <ThemeVariables /> in the root layout. This file only maps them to Tailwind names.
+ */
+@theme inline {
+  --color-brand: var(--fd-brand);
+  --color-brand-strong: var(--fd-brand-strong);
+  --color-brand-soft: var(--fd-brand-soft);
+  --color-deal: var(--fd-deal);
+  --color-deal-strong: var(--fd-deal-strong);
+  --color-deal-soft: var(--fd-deal-soft);
+  --color-calm: var(--fd-calm);
+  --color-calm-soft: var(--fd-calm-soft);
+  --color-amber: var(--fd-amber);
+  --color-amber-soft: var(--fd-amber-soft);
+  --color-ink: var(--fd-ink);
+  --color-ink-muted: var(--fd-ink-muted);
+  --color-ink-subtle: var(--fd-ink-subtle);
+  --color-line: var(--fd-line);
+  --color-canvas: var(--fd-canvas);
+  --color-surface: var(--fd-surface);
+  --color-success: var(--fd-success);
+  --color-danger: var(--fd-danger);
+
+  /* Persona accent, swapped per homepage by <PersonaAccent /> */
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+
+  --shadow-card: var(--fd-shadow-card);
+  --shadow-raised: var(--fd-shadow-raised);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-pop: pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  --animate-rise: rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade: fade 200ms ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+@keyframes rise {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Horizontal scrollers without visible scrollbars */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
