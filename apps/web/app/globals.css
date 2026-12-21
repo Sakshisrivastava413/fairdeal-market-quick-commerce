@@ -75,3 +75,18 @@ body {
     transition-duration: 1ms !important;
   }
 }
+
+/* Show a pointer wherever the user can click (Tailwind's preflight resets buttons to default). */
+button,
+[role="button"],
+a[href],
+label,
+summary,
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
