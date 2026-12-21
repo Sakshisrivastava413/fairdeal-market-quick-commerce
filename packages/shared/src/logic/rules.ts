@@ -16,3 +16,6 @@ export const WELCOME_COUPON = {
 
 /** Shown with every placed Order; there is no simulated tracking. */
 export const DELIVERY_ETA_MINUTES = 10;
+
+/** Most units of one Variant a shopper can hold in a Cart (store and Assistant alike). */
+export const MAX_LINE_QUANTITY = 20;

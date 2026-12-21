@@ -4,6 +4,7 @@ import type { CartLine, Order } from "../types";
 import { getVariant } from "../logic/catalog";
 import { priceLines, toOrderLines } from "../logic/pricing";
 import { DEFAULT_USER_ID, getSeedOrders, getUser, newestFirst } from "../logic/users";
+import { MAX_LINE_QUANTITY } from "../logic/rules";
 
 /**
  * Client-side shop state (ADR-0002): current User, one Cart per User, and the
@@ -66,7 +67,7 @@ function checkVariant(variantId: string): CartResult {
   return { ok: true };
 }
 
-const isValidQuantity = (q: number) => Number.isInteger(q) && q >= 0;
+const isValidQuantity = (q: number) => Number.isInteger(q) && q >= 0 && q <= MAX_LINE_QUANTITY;
 
 export function createShopStore(options: ShopStoreOptions = {}) {
   const { storage, now = () => new Date(), generateOrderId = newOrderId } = options;
@@ -90,6 +91,7 @@ export function createShopStore(options: ShopStoreOptions = {}) {
 
       addToCart(variantId, quantity = 1) {
         if (!isValidQuantity(quantity) || quantity === 0) return { ok: false, reason: "invalid_quantity" };
+        if (cartOf(get()).some((l) => l.variantId === variantId && l.quantity + quantity > MAX_LINE_QUANTITY)) return { ok: false, reason: "invalid_quantity" };
         const check = checkVariant(variantId);
         if (!check.ok) return check;
         const lines = cartOf(get());

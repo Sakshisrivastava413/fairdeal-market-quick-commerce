@@ -31,6 +31,9 @@ export interface Conversation {
   mode?: "live" | "demo";
 }
 
+/** Past this many transcript entries the next turn starts a fresh transcript (the server accepts up to 150). */
+export const RESET_TRANSCRIPT_AFTER = 100;
+
 export const EMPTY_CONVERSATION: Conversation = { messages: [], transcript: [], pending: false };
 
 export interface ChatControllerOptions {
@@ -80,11 +83,19 @@ export function createChatController({ shop, endpoint }: ChatControllerOptions) 
     const before = conversationOf(userId);
     if (!text || before.pending) return;
 
-    update(userId, (c) => ({ ...c, pending: true, messages: append(c, { role: "user", text }) }));
+    // Long conversations start a fresh transcript so the request stays small and fast.
+    const restart = before.transcript.length >= RESET_TRANSCRIPT_AFTER;
+    update(userId, (c) => ({
+      ...c,
+      pending: true,
+      transcript: restart ? [] : c.transcript,
+      messages: append(c, restart ? { role: "assistant", text: "We've covered a lot, so I'm starting a fresh chat. Your cart is unchanged." } : { role: "user", text }),
+    }));
+    if (restart) update(userId, (c) => ({ ...c, messages: append(c, { role: "user", text }) }));
     const body: ChatRequest = {
       userId,
       message: text,
-      transcript: before.transcript,
+      transcript: restart ? [] : before.transcript,
       cart: selectCart(state),
       placedOrders: state.placedOrders[userId] ?? [],
     };

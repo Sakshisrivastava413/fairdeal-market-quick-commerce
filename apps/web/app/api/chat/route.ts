@@ -30,14 +30,41 @@ const MODE: "live" | "demo" =
       ? "live"
       : "demo";
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+/**
+ * Browsers may call this route only from origins in ALLOWED_ORIGINS (comma-separated,
+ * e.g. the Expo web dev server). Native apps send no Origin header and are unaffected.
+ */
+const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS ?? "").split(",").map((o) => o.trim()).filter(Boolean));
 
-export function OPTIONS() {
-  return new Response(null, { status: 204, headers: CORS });
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin");
+  const headers: Record<string, string> = { Vary: "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+  if (origin && ALLOWED_ORIGINS.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+/**
+ * Best-effort per-IP limit: 20 turns a minute per instance. Serverless instances do
+ * not share memory, so the host's rate limit (e.g. the Vercel firewall) is the real control.
+ */
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX = 20;
+const hits = new Map<string, { count: number; windowStart: number }>();
+
+function overRateLimit(request: Request): boolean {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || now - entry.windowStart > RATE_WINDOW_MS) {
+    hits.set(ip, { count: 1, windowStart: now });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_MAX;
+}
+
+export function OPTIONS(request: Request) {
+  return new Response(null, { status: 204, headers: corsHeaders(request) });
 }
 
 /**
@@ -78,6 +105,10 @@ function parseRequest(raw: string): ChatRequest | null {
 }
 
 export async function POST(request: Request) {
+  const CORS = corsHeaders(request);
+  if (overRateLimit(request)) {
+    return Response.json({ error: "The assistant is busy. Please try again in a moment." }, { status: 429, headers: CORS });
+  }
   const req = parseRequest(await request.text());
   const user = req && getUser(req.userId);
   if (!req || !user) {
@@ -100,7 +131,7 @@ export async function POST(request: Request) {
   try {
     if (MODE === "demo") {
       const turn = runDemoTurn(req.message, req.transcript, ctx);
-      return respond({ transcript: [...req.transcript, ...turn.entries], text: turn.text, parts: ctx.parts, actions: ctx.actions, mode: "demo" });
+      return respond({ transcript: [...req.transcript, ...turn.entries], text: turn.text, parts: ctx.parts, actions: ctx.actions, mode: "demo" }, CORS);
     }
 
     const transcript = [
@@ -109,7 +140,7 @@ export async function POST(request: Request) {
       { role: "system", content: buildTurnContext(user, ctx) },
     ] as Anthropic.Beta.Messages.BetaMessageParam[];
     const turn = await runLiveTurn(transcript, ctx);
-    return respond({ transcript: turn.transcript, text: turn.text, parts: ctx.parts, actions: ctx.actions, mode: "live" });
+    return respond({ transcript: turn.transcript, text: turn.text, parts: ctx.parts, actions: ctx.actions, mode: "live" }, CORS);
   } catch (error) {
     if (error instanceof Anthropic.AuthenticationError) {
       return Response.json({ error: "The assistant's API key is invalid." }, { status: 502, headers: CORS });
@@ -126,4 +157,4 @@ export async function POST(request: Request) {
   }
 }
 
-const respond = (body: ChatResponse) => Response.json(body, { headers: CORS });
+const respond = (body: ChatResponse, headers: Record<string, string>) => Response.json(body, { headers });

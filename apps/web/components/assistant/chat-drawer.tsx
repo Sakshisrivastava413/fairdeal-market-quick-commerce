@@ -21,6 +21,7 @@ function Drawer() {
   const [draft, setDraft] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
+  const aside = useRef<HTMLElement>(null);
   const lastAssistantIndex = conversation.messages.map((m) => m.role).lastIndexOf("assistant");
   const pathname = usePathname();
   const startPath = useRef(pathname);
@@ -36,7 +37,19 @@ function Drawer() {
 
   useEffect(() => {
     input.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const dialog = aside.current;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      // Keep Tab inside the dialog while it is open (it is modal).
+      if (e.key === "Tab" && dialog) {
+        const focusable = [...dialog.querySelectorAll<HTMLElement>("button, textarea, a[href]")].filter((el) => !el.hasAttribute("disabled"));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [close]);
@@ -51,11 +64,15 @@ function Drawer() {
     <div className="fixed inset-0 z-[45] flex justify-end sm:inset-y-0 sm:left-auto sm:right-0">
       <button type="button" aria-label="Close assistant" onClick={close} className="fixed inset-0 hidden animate-fade bg-ink/20 sm:block lg:hidden" />
       <aside
+        ref={aside}
         role="dialog"
+        aria-modal="true"
         aria-label="Shopping assistant"
         onClickCapture={(e) => {
-          // A link inside the chat (checkout, view orders) closes it, even when it points to the current page.
-          if ((e.target as HTMLElement).closest("a")) close();
+          // A plain click on a link inside the chat (checkout, view orders) closes it, even to the current page.
+          // Ctrl/Cmd/Shift-clicks open a new tab or window and keep the chat open.
+          const link = (e.target as HTMLElement).closest("a");
+          if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) close();
         }}
         className="relative flex h-full w-full animate-rise flex-col bg-canvas shadow-raised sm:w-[420px] sm:border-l sm:border-line"
       >

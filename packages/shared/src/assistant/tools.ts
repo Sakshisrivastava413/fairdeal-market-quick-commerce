@@ -3,7 +3,7 @@ import { discountPercent, findAlternatives, getCatalogItem, getVariantsOf } from
 import { buyAgain } from "../logic/home-layout";
 import { formatRupees } from "../logic/money";
 import { priceCart } from "../logic/pricing";
-import { DELIVERY_ETA_MINUTES } from "../logic/rules";
+import { DELIVERY_ETA_MINUTES, MAX_LINE_QUANTITY } from "../logic/rules";
 import { searchProducts } from "../logic/search";
 import { cartFingerprint, type CartAction, type ChatPart } from "./protocol";
 
@@ -58,7 +58,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
   },
   {
     name: "update_cart_item",
-    description: "Set the exact quantity of a variant already in the cart. 0 removes it.",
+    description: "Set the exact quantity of a variant already in the cart (at most 20). 0 removes it.",
     input_schema: {
       type: "object",
       properties: {
@@ -187,6 +187,7 @@ export function executeTool(name: string, input: Record<string, unknown>, ctx: T
       const variantId = String(input.variant_id ?? "");
       const quantity = input.quantity;
       if (!isWholeNumber(quantity) || quantity < 1) return fail("quantity must be a whole number of at least 1");
+      if (quantity > MAX_LINE_QUANTITY) return fail(`At most ${MAX_LINE_QUANTITY} of one item per order. Ask the shopper to confirm a smaller quantity.`);
       const item = getCatalogItem(variantId);
       if (!item) return fail(`Unknown variant_id "${variantId}". Use an id from search results.`);
       if (item.variant.outOfStock) return outOfStockError(variantId);
@@ -199,6 +200,7 @@ export function executeTool(name: string, input: Record<string, unknown>, ctx: T
       const variantId = String(input.variant_id ?? "");
       const quantity = input.quantity;
       if (!isWholeNumber(quantity) || quantity < 0) return fail("quantity must be a whole number, 0 or more");
+      if (quantity > MAX_LINE_QUANTITY) return fail(`At most ${MAX_LINE_QUANTITY} of one item per order.`);
       const item = getCatalogItem(variantId);
       if (!item) return fail(`Unknown variant_id "${variantId}".`);
       const inCart = ctx.cart.some((l) => l.variantId === variantId);

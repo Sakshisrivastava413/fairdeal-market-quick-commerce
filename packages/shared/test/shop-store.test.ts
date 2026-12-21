@@ -23,8 +23,8 @@ describe("shop store", () => {
     expect(addToCart("coca-cola-750ml", 2)).toEqual({ ok: true });
     addToCart("coca-cola-750ml");
     expect(selectCart(store.getState())).toEqual([{ variantId: "coca-cola-750ml", quantity: 3 }]);
-    setQuantity("coca-cola-750ml", 50); // no maximum
-    expect(selectCart(store.getState())[0]?.quantity).toBe(50);
+    expect(setQuantity("coca-cola-750ml", 20)).toEqual({ ok: true }); // the per-item maximum
+    expect(selectCart(store.getState())[0]?.quantity).toBe(20);
     setQuantity("coca-cola-750ml", 0);
     expect(selectCart(store.getState())).toEqual([]);
   });
