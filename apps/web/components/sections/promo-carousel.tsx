@@ -38,11 +38,19 @@ function PromoCard({ promo }: { promo: Promo }) {
           {promo.cta}
         </button>
       </div>
-      <div aria-hidden className="absolute -right-2 bottom-0 top-0 flex w-[45%] items-center justify-center">
-        <span className="flex size-24 items-center justify-center rounded-full bg-white/25 text-5xl shadow-raised backdrop-blur-sm sm:size-28 sm:text-6xl">
-          {promo.emoji}
-        </span>
-      </div>
+      {promo.image ? (
+        <div aria-hidden className="absolute inset-y-0 right-0 w-[42%]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static photo from /public */}
+          <img src={promo.image} alt="" className="size-full object-cover" loading="lazy" />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${from} 0%, transparent 45%)` }} />
+        </div>
+      ) : (
+        <div aria-hidden className="absolute -right-2 bottom-0 top-0 flex w-[45%] items-center justify-center">
+          <span className="flex size-24 items-center justify-center rounded-full bg-white/25 text-5xl shadow-raised backdrop-blur-sm sm:size-28 sm:text-6xl">
+            {promo.emoji}
+          </span>
+        </div>
+      )}
     </article>
   );
 }

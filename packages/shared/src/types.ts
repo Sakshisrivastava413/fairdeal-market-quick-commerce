@@ -151,7 +151,9 @@ export interface Promo {
   cta: string;
   /** Category the call to action opens. */
   categoryId: string;
-  /** Placeholder artwork until real photography is added. */
+  /** Public path to a free-licence photo (credits in apps/web/public/images/promos/CREDITS.md). */
+  image?: string;
+  /** Placeholder artwork, shown when no photo is set. */
   emoji: string;
   theme: { from: string; to: string; ink: string };
 }

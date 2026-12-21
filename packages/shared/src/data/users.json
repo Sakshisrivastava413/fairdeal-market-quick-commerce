@@ -1,86 +1,316 @@
 {
   "users": [
-    { "id": "aarav", "name": "Aarav Mehta", "avatar": "/images/avatars/aarav.webp", "address": "Flat 302, Palm Grove Apartments, Koramangala, Bengaluru 560034" },
-    { "id": "meera", "name": "Meera Iyer", "avatar": "/images/avatars/meera.webp", "address": "12 Lake View Road, Indiranagar, Bengaluru 560038" },
-    { "id": "rohan", "name": "Rohan Kapoor", "avatar": "/images/avatars/rohan.webp", "address": "B-14, Sunrise Residency, HSR Layout, Bengaluru 560102" }
+    {
+      "id": "aarav",
+      "name": "Aarav Mehta",
+      "avatar": "/images/avatars/aarav.webp",
+      "address": "Flat 302, Palm Grove Apartments, Koramangala, Bengaluru 560034"
+    },
+    {
+      "id": "meera",
+      "name": "Meera Iyer",
+      "avatar": "/images/avatars/meera.webp",
+      "address": "12 Lake View Road, Indiranagar, Bengaluru 560038"
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan Kapoor",
+      "avatar": "/images/avatars/rohan.webp",
+      "address": "B-14, Sunrise Residency, HSR Layout, Bengaluru 560102"
+    }
   ],
   "seedOrders": [
-    { "id": "FD-M1", "userId": "meera", "placedAt": "2026-10-20T08:15:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "amul-butter-500g", "quantity": 1 },
-      { "variantId": "harvest-gold-bread-400g", "quantity": 1 },
-      { "variantId": "farm-eggs-6", "quantity": 1 }
-    ] },
-    { "id": "FD-M2", "userId": "meera", "placedAt": "2026-10-28T19:40:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "harvest-gold-bread-400g", "quantity": 1 },
-      { "variantId": "mother-dairy-curd-400g", "quantity": 1 },
-      { "variantId": "maggi-70g", "quantity": 4 },
-      { "variantId": "oreo-120g", "quantity": 1 }
-    ] },
-    { "id": "FD-M3", "userId": "meera", "placedAt": "2026-11-04T08:05:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "amul-butter-500g", "quantity": 1 },
-      { "variantId": "farm-eggs-6", "quantity": 1 },
-      { "variantId": "amul-paneer-200g", "quantity": 1 }
-    ] },
-    { "id": "FD-M4", "userId": "meera", "placedAt": "2026-11-12T18:30:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "harvest-gold-bread-400g", "quantity": 1 },
-      { "variantId": "tata-salt-1kg", "quantity": 1 },
-      { "variantId": "parle-g-250g", "quantity": 2 }
-    ] },
-    { "id": "FD-M5", "userId": "meera", "placedAt": "2026-11-20T08:20:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "amul-butter-500g", "quantity": 1 },
-      { "variantId": "farm-eggs-6", "quantity": 1 },
-      { "variantId": "coca-cola-300ml", "quantity": 2 },
-      { "variantId": "kurkure-masala-75g", "quantity": 2 }
-    ] },
-    { "id": "FD-M6", "userId": "meera", "placedAt": "2026-11-29T20:10:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "harvest-gold-bread-400g", "quantity": 1 },
-      { "variantId": "mother-dairy-curd-400g", "quantity": 1 },
-      { "variantId": "dove-soap-100g", "quantity": 2 },
-      { "variantId": "madhur-sugar-1kg", "quantity": 1 }
-    ] },
-    { "id": "FD-M7", "userId": "meera", "placedAt": "2026-12-07T08:10:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "amul-butter-500g", "quantity": 1 },
-      { "variantId": "farm-eggs-6", "quantity": 1 },
-      { "variantId": "amul-paneer-200g", "quantity": 1 },
-      { "variantId": "maggi-70g", "quantity": 4 }
-    ] },
-    { "id": "FD-M8", "userId": "meera", "placedAt": "2026-12-15T08:25:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 2 },
-      { "variantId": "harvest-gold-bread-400g", "quantity": 1 },
-      { "variantId": "farm-eggs-6", "quantity": 1 },
-      { "variantId": "dettol-handwash-200ml", "quantity": 1 }
-    ] },
-
-    { "id": "FD-R1", "userId": "rohan", "placedAt": "2026-11-08T21:00:00+05:30", "lines": [
-      { "variantId": "coca-cola-750ml-x6", "quantity": 1 },
-      { "variantId": "oreo-120g-x4", "quantity": 1 },
-      { "variantId": "surf-excel-4kg", "quantity": 1 },
-      { "variantId": "haldirams-bhujia-400g", "quantity": 2 }
-    ] },
-    { "id": "FD-R2", "userId": "rohan", "placedAt": "2026-11-22T11:30:00+05:30", "lines": [
-      { "variantId": "india-gate-basmati-5kg", "quantity": 1 },
-      { "variantId": "fortune-sunflower-oil-5l", "quantity": 1 },
-      { "variantId": "aashirvaad-atta-10kg", "quantity": 1 },
-      { "variantId": "tata-salt-1kg", "quantity": 1 }
-    ] },
-    { "id": "FD-R3", "userId": "rohan", "placedAt": "2026-12-03T22:15:00+05:30", "lines": [
-      { "variantId": "maggi-70g-x12", "quantity": 1 },
-      { "variantId": "colgate-strong-teeth-200g-x2", "quantity": 1 },
-      { "variantId": "dove-soap-100g-x4", "quantity": 1 },
-      { "variantId": "bisleri-1l-x12", "quantity": 1 },
-      { "variantId": "lays-classic-52g", "quantity": 3 }
-    ] },
-    { "id": "FD-R4", "userId": "rohan", "placedAt": "2026-12-14T09:00:00+05:30", "lines": [
-      { "variantId": "amul-taaza-1l", "quantity": 1 },
-      { "variantId": "harvest-gold-bread-400g", "quantity": 1 },
-      { "variantId": "farm-eggs-6", "quantity": 1 }
-    ] }
+    {
+      "id": "FD-M1",
+      "userId": "meera",
+      "placedAt": "2026-10-20T08:15:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "amul-butter-500g",
+          "quantity": 1
+        },
+        {
+          "variantId": "harvest-gold-bread-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "farm-eggs-6",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "FD-M2",
+      "userId": "meera",
+      "placedAt": "2026-10-28T19:40:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "harvest-gold-bread-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "mother-dairy-curd-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "kurkure-masala-75g",
+          "quantity": 4
+        },
+        {
+          "variantId": "haldirams-bhujia-400g",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "FD-M3",
+      "userId": "meera",
+      "placedAt": "2026-11-04T08:05:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "amul-butter-500g",
+          "quantity": 1
+        },
+        {
+          "variantId": "farm-eggs-6",
+          "quantity": 1
+        },
+        {
+          "variantId": "amul-paneer-200g",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "FD-M4",
+      "userId": "meera",
+      "placedAt": "2026-11-12T18:30:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "harvest-gold-bread-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "aashirvaad-atta-10kg",
+          "quantity": 1
+        },
+        {
+          "variantId": "lays-classic-52g",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "FD-M5",
+      "userId": "meera",
+      "placedAt": "2026-11-20T08:20:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "amul-butter-500g",
+          "quantity": 1
+        },
+        {
+          "variantId": "farm-eggs-6",
+          "quantity": 1
+        },
+        {
+          "variantId": "coca-cola-300ml",
+          "quantity": 2
+        },
+        {
+          "variantId": "kurkure-masala-75g",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "FD-M6",
+      "userId": "meera",
+      "placedAt": "2026-11-29T20:10:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "harvest-gold-bread-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "mother-dairy-curd-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "dove-soap-100g",
+          "quantity": 2
+        },
+        {
+          "variantId": "madhur-sugar-1kg",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "FD-M7",
+      "userId": "meera",
+      "placedAt": "2026-12-07T08:10:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "amul-butter-500g",
+          "quantity": 1
+        },
+        {
+          "variantId": "farm-eggs-6",
+          "quantity": 1
+        },
+        {
+          "variantId": "amul-paneer-200g",
+          "quantity": 1
+        },
+        {
+          "variantId": "kurkure-masala-75g",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "FD-M8",
+      "userId": "meera",
+      "placedAt": "2026-12-15T08:25:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 2
+        },
+        {
+          "variantId": "harvest-gold-bread-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "farm-eggs-6",
+          "quantity": 1
+        },
+        {
+          "variantId": "dettol-handwash-200ml",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "FD-R1",
+      "userId": "rohan",
+      "placedAt": "2026-11-08T21:00:00+05:30",
+      "lines": [
+        {
+          "variantId": "coca-cola-750ml-x6",
+          "quantity": 1
+        },
+        {
+          "variantId": "lays-classic-52g-x5",
+          "quantity": 1
+        },
+        {
+          "variantId": "surf-excel-4kg",
+          "quantity": 1
+        },
+        {
+          "variantId": "haldirams-bhujia-400g",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "FD-R2",
+      "userId": "rohan",
+      "placedAt": "2026-11-22T11:30:00+05:30",
+      "lines": [
+        {
+          "variantId": "india-gate-basmati-5kg",
+          "quantity": 1
+        },
+        {
+          "variantId": "fortune-sunflower-oil-5l",
+          "quantity": 1
+        },
+        {
+          "variantId": "aashirvaad-atta-10kg",
+          "quantity": 1
+        },
+        {
+          "variantId": "aashirvaad-atta-10kg",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "FD-R3",
+      "userId": "rohan",
+      "placedAt": "2026-12-03T22:15:00+05:30",
+      "lines": [
+        {
+          "variantId": "lays-classic-52g-x5",
+          "quantity": 1
+        },
+        {
+          "variantId": "colgate-strong-teeth-200g-x2",
+          "quantity": 1
+        },
+        {
+          "variantId": "dove-soap-100g-x4",
+          "quantity": 1
+        },
+        {
+          "variantId": "coca-cola-750ml-x6",
+          "quantity": 1
+        },
+        {
+          "variantId": "lays-classic-52g",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "FD-R4",
+      "userId": "rohan",
+      "placedAt": "2026-12-14T09:00:00+05:30",
+      "lines": [
+        {
+          "variantId": "amul-taaza-1l",
+          "quantity": 1
+        },
+        {
+          "variantId": "harvest-gold-bread-400g",
+          "quantity": 1
+        },
+        {
+          "variantId": "farm-eggs-6",
+          "quantity": 1
+        }
+      ]
+    }
   ]
 }

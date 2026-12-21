@@ -1,8 +1,8 @@
 import { getCategory, type Product } from "@fairdeal/shared";
 
 /**
- * Placeholder product artwork: the product's emoji on a white "plate" over its
- * category tint. Swap for real photography by rendering next/image from product.image here.
+ * Product artwork: a free-licence photo when the product has one, otherwise the
+ * product's emoji on a white "plate" over its category tint.
  */
 export function ProductArt({
   product,
@@ -16,6 +16,23 @@ export function ProductArt({
   emojiClassName?: string;
 }) {
   const tint = getCategory(product.categoryId)?.tint ?? "#F1F3F2";
+
+  if (product.image) {
+    return (
+      <div className={`group relative overflow-hidden bg-white ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static photo from /public */}
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          className={`size-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+            outOfStock ? "opacity-40 grayscale" : ""
+          }`}
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className={`group relative flex items-center justify-center overflow-hidden ${className}`}
