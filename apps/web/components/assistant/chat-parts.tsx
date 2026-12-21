@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, Clock, ShoppingBag } from "lucide-react";
+import { CheckCircle2, ChevronRight, Clock, ShoppingBag } from "lucide-react";
 import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, priceCart, type ChatPart } from "@fairdeal/shared";
 import { FreeDeliveryProgress, PriceBreakdown } from "@/components/checkout/order-summary";
 import { AddControl } from "@/components/commerce/add-control";
@@ -81,6 +81,12 @@ function CartCard() {
       <div className="mt-3">
         <FreeDeliveryProgress summary={summary} />
       </div>
+      <Link
+        href="/checkout"
+        className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-brand text-sm font-bold text-white shadow-sm transition hover:bg-brand-strong"
+      >
+        Go to checkout <ChevronRight className="size-4" />
+      </Link>
     </div>
   );
 }
@@ -129,11 +135,11 @@ function OrderPlacedCard({ orderId }: { orderId: string }) {
         <span className="font-mono">{order.id}</span> · {formatRupees(order.summary.total)}
         {order.summary.totalSavings > 0 && ` · saved ${formatRupees(order.summary.totalSavings)}`}
       </p>
-      <div className="mt-3 flex items-center justify-between">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <span className="flex items-center gap-1.5 text-sm font-semibold">
           <Clock className="size-4" /> Arriving in {DELIVERY_ETA_MINUTES} minutes
         </span>
-        <Link href="/profile" className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">
+        <Link href="/profile" className="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">
           View orders
         </Link>
       </div>

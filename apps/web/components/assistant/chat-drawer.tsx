@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUp, Sparkles, X } from "lucide-react";
 import { useHomeLayout, useHydrated } from "@/lib/hooks";
 import { ChatPartView } from "./chat-parts";
@@ -20,6 +21,13 @@ function Drawer() {
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const lastAssistantIndex = conversation.messages.map((m) => m.role).lastIndexOf("assistant");
+  const pathname = usePathname();
+  const startPath = useRef(pathname);
+
+  // Any link from the assistant that changes the page also closes the chat.
+  useEffect(() => {
+    if (pathname !== startPath.current) close();
+  }, [pathname, close]);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
@@ -44,6 +52,10 @@ function Drawer() {
       <aside
         role="dialog"
         aria-label="Shopping assistant"
+        onClickCapture={(e) => {
+          // A link inside the chat (checkout, view orders) closes it, even when it points to the current page.
+          if ((e.target as HTMLElement).closest("a")) close();
+        }}
         className="relative flex h-full w-full animate-rise flex-col bg-canvas shadow-raised sm:w-[420px] sm:border-l sm:border-line"
       >
         <header className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3">

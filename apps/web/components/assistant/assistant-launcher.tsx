@@ -33,12 +33,13 @@ export function AssistantFab() {
       type="button"
       onClick={() => open()}
       aria-label="Open shopping assistant"
-      className={`fixed right-4 z-30 flex h-14 items-center gap-2 rounded-full bg-gradient-to-br from-brand to-calm pl-4 pr-5 font-bold text-white shadow-raised transition hover:scale-105 sm:right-6 ${
-        lifted ? "bottom-24 lg:bottom-6" : "bottom-6"
+      style={{ bottom: lifted ? "calc(6rem + env(safe-area-inset-bottom))" : "calc(1.5rem + env(safe-area-inset-bottom))" }}
+      className={`fixed right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-gradient-to-br from-brand to-calm pl-4 pr-5 font-bold text-white shadow-raised ring-4 ring-canvas/80 transition hover:scale-105 sm:right-6 ${
+        lifted ? "lg:!bottom-6" : ""
       }`}
     >
       <Sparkles className="size-5" />
-      <span className="hidden sm:inline">Ask AI</span>
+      <span>Ask AI</span>
     </button>
   );
 }

@@ -39,18 +39,18 @@ describe("shop store", () => {
 
   it("keeps a separate Cart for each User", () => {
     const store = newStore();
-    store.getState().addToCart("maggi-70g", 2);
+    store.getState().addToCart("kurkure-masala-75g", 2);
     store.getState().switchUser("meera");
     expect(selectCart(store.getState())).toEqual([]);
     store.getState().switchUser("aarav");
-    expect(selectCart(store.getState())).toEqual([{ variantId: "maggi-70g", quantity: 2 }]);
+    expect(selectCart(store.getState())).toEqual([{ variantId: "kurkure-masala-75g", quantity: 2 }]);
     expect(store.getState().switchUser("ghost")).toBe(false);
   });
 
   it("places an Order with the welcome Coupon, clears the Cart, and moves Aarav to Regular", () => {
     const store = newStore();
     store.getState().addToCart("aashirvaad-atta-5kg"); // ₹265, full-price-ish single line
-    store.getState().addToCart("tata-salt-1kg");
+    store.getState().addToCart("lays-classic-52g");
     const result = store.getState().placeOrder();
     if (!result.ok) throw new Error("expected order");
     expect(result.order).toMatchObject({ id: "FD-TEST", status: "placed", placedAt: "2026-12-19T10:00:00.000Z" });
@@ -79,7 +79,7 @@ describe("shop store", () => {
   it("merges seed and placed Orders newest first", () => {
     const store = newStore();
     store.getState().switchUser("meera");
-    store.getState().addToCart("maggi-70g");
+    store.getState().addToCart("kurkure-masala-75g");
     store.getState().placeOrder();
     const history = selectOrderHistory(store.getState());
     expect(history).toHaveLength(9);
@@ -89,7 +89,7 @@ describe("shop store", () => {
   it("resets the demo back to seed data", () => {
     const store = newStore();
     store.getState().switchUser("rohan");
-    store.getState().addToCart("maggi-70g");
+    store.getState().addToCart("kurkure-masala-75g");
     store.getState().placeOrder();
     store.getState().resetDemo();
     const s = store.getState();
@@ -101,9 +101,9 @@ describe("shop store", () => {
   it("persists only data to the injected storage", () => {
     const storage = memoryStorage();
     const store = createShopStore({ storage });
-    store.getState().addToCart("maggi-70g");
+    store.getState().addToCart("kurkure-masala-75g");
     const saved = JSON.parse(storage.data.get("fairdeal-shop")!);
-    expect(saved.state).toEqual({ currentUserId: "aarav", carts: { aarav: [{ variantId: "maggi-70g", quantity: 1 }] }, placedOrders: {} });
+    expect(saved.state).toEqual({ currentUserId: "aarav", carts: { aarav: [{ variantId: "kurkure-masala-75g", quantity: 1 }] }, placedOrders: {} });
     expect(saved.version).toBe(1);
   });
 });
