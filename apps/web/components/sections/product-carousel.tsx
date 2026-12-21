@@ -37,7 +37,7 @@ export function ProductCarousel({ title, subtitle, items, cardStyle }: { title: 
           </div>
         }
       />
-      <div ref={scroller} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 pt-1 sm:-mx-6 sm:px-6">
+      <div ref={scroller} className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 pt-1 sm:-mx-6 sm:scroll-px-6 sm:px-6">
         {items.map((item) => (
           <div key={item.variant.id} className={`shrink-0 snap-start ${WIDTH[cardStyle]}`}>
             <ProductCard item={item} cardStyle={cardStyle} />

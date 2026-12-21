@@ -3,7 +3,8 @@ import { ProductCard } from "@/components/commerce/product-card";
 import { SectionHeader } from "./section-header";
 
 export function ProductGrid({ title, subtitle, items, cardStyle }: { title: string; subtitle?: string; items: CatalogItem[]; cardStyle: CardStyle }) {
-  const cols = cardStyle === "compact" ? "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
+  // 4 columns on desktop: section sizes (8, 12) fill complete rows.
+  const cols = "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4";
   return (
     <section>
       <SectionHeader title={title} subtitle={subtitle} />

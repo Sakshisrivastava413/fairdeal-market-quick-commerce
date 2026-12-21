@@ -36,7 +36,7 @@ export function ProductCard({ item, cardStyle }: { item: CatalogItem; cardStyle:
     return (
       <article className="group flex h-full flex-col rounded-2xl bg-surface p-2.5 shadow-card transition hover:-translate-y-0.5">
         <button type="button" onClick={open} className="block" aria-label={`View ${product.name}`}>
-          <ProductArt product={product} outOfStock={variant.outOfStock} className="aspect-[4/3] rounded-xl" emojiClassName="text-4xl" />
+          <ProductArt product={product} outOfStock={variant.outOfStock} className="aspect-[4/3] rounded-xl" emojiClassName="text-5xl" />
         </button>
         <h3 className="mt-2 line-clamp-2 min-h-[2.5em] text-[13px] font-semibold leading-tight">{product.name}</h3>
         {optionsLink}
@@ -80,7 +80,7 @@ export function ProductCard({ item, cardStyle }: { item: CatalogItem; cardStyle:
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-surface shadow-card transition hover:-translate-y-0.5">
       <button type="button" onClick={open} aria-label={`View ${product.name}`}>
-        <ProductArt product={product} outOfStock={variant.outOfStock} className="aspect-square" emojiClassName="text-6xl" />
+        <ProductArt product={product} outOfStock={variant.outOfStock} className="aspect-square" emojiClassName="text-7xl" />
       </button>
       <div className="flex flex-1 flex-col p-3.5">
         <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">{product.brand}</span>

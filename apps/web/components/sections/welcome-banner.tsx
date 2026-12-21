@@ -28,10 +28,10 @@ export function WelcomeBanner() {
           </Link>
         </div>
       </div>
-      <div aria-hidden className="pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 select-none sm:block">
-        <div className="grid grid-cols-3 gap-3 text-6xl opacity-95 lg:text-7xl">
+      <div aria-hidden className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 select-none sm:block">
+        <div className="grid grid-cols-3 gap-3 text-5xl opacity-95 lg:text-6xl">
           {["🥛", "🍞", "🥚", "🍌", "🥤", "🧀", "🍪", "🥬", "🍫"].map((e, i) => (
-            <span key={i} className="flex size-24 items-center justify-center rounded-3xl bg-white/10 backdrop-blur-sm lg:size-28" style={{ transform: `rotate(${(i % 3) * 6 - 6}deg)` }}>
+            <span key={i} className="flex size-20 items-center justify-center rounded-3xl bg-white/10 backdrop-blur-sm lg:size-24" style={{ transform: `rotate(${(i % 3) * 6 - 6}deg)` }}>
               {e}
             </span>
           ))}
