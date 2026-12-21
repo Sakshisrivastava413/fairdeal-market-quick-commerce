@@ -4,7 +4,9 @@ import { executeTool, SYSTEM_PROMPT, TOOL_DEFINITIONS, type ToolContext } from "
 
 type MessageParam = Anthropic.Beta.Messages.BetaMessageParam;
 
-const MODEL = process.env.ANTHROPIC_MODEL ?? "claude-opus-5-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5"; // `||`: an empty line in .env counts as unset
+// Haiku has no server-side refusal fallback; Opus, Sonnet and Fable do.
+const FALLBACK = MODEL.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const };
 const MAX_STEPS = 8;
 
 /** Strict schemas guarantee the model's tool inputs match; the executor still validates values. */
@@ -33,9 +35,8 @@ export async function runLiveTurn(transcript: MessageParam[], ctx: ToolContext):
       max_tokens: 16000,
       // Chat is latency-sensitive and the tools carry the facts: low effort is enough.
       output_config: { effort: "low" },
-      // If a safety classifier declines, the API re-runs the turn on a fallback model.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      // If a safety classifier declines, the API re-runs the turn on a fallback model (where supported).
+      ...FALLBACK,
       // Automatic caching: each step and turn re-reads the conversation so far from cache.
       cache_control: { type: "ephemeral" },
       system: SYSTEM_PROMPT,

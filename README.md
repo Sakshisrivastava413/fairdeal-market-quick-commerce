@@ -1,33 +1,72 @@
 # Fairdeal Market
 
-A demo grocery store (Next.js web + Expo mobile) on one shared TypeScript core.
+A demo grocery store (Next.js web + Expo mobile) with a homepage that adapts to each shopper and an AI assistant that shops by chat. Both apps share one TypeScript core.
 
-- **Personalised homepage:** Persona (New user, Regular, Deal Seeker) is derived from order history.
-- **AI assistant:** search, cart and checkout by chat. Claude when a key is set, rule-based demo otherwise.
-- **Live demo:** https://fairdeal-market.vercel.app (demo mode, no model key)
+**Live demo:** https://fairdeal-market.vercel.app (assistant in demo mode)
 
-## Review order
+## Demo video
 
-- [GLOSSARY.md](GLOSSARY.md): domain terms used in code
-- `packages/shared/src/logic/pricing.ts`, `persona.ts`: money and persona rules
-- `packages/shared/src/assistant/tools.ts`, `chat-controller.ts`: assistant actions and cart changes
-- `apps/web/app/api/chat/route.ts`: the only server code
-- `apps/mobile/src/app/`: Expo screens (mirror the web app)
+[Watch the walkthrough](LINK_TO_VIDEO) (about X minutes): the three personas, the assistant placing an order, and the mobile app.
+
+## Where to start
+
+1. [GLOSSARY.md](GLOSSARY.md): domain terms
+2. `packages/shared/src/logic/persona.ts`, `pricing.ts`: rules
+3. `packages/shared/src/logic/home-layout.ts`: homepage build
+4. `packages/shared/src/assistant/tools.ts`, `chat-controller.ts`: assistant cart changes
+5. `apps/web/app/api/chat/route.ts`: the only server code
+6. `apps/mobile/src/app/`: Expo screens
+
+## Personas
+
+A persona is derived from order history. It sets the homepage.
+
+| | New user | Regular | Deal Seeker |
+|---|---|---|---|
+| **Rule** | No orders | Not a Deal Seeker | At least half of orders mostly discounted |
+| **Demo shopper** | Aarav (0 orders) | Meera (8 orders) | Rohan (4 orders, 3 discounted) |
+| **Top of page** | Welcome banner, ₹100 first-order coupon | Buy again | Sale countdown |
+| **Then** | Categories, promos, trending, new arrivals | Promos, recommendations, trending | Promos, biggest savings, value packs |
+| **Cards** | Large | Compact | Price-led |
+
+- **Derived, never stored:** `resolvePersona(orderHistory)` runs again whenever history changes.
+- **Discounted order:** more than half its lines were bought below MRP. Coupons don't count.
+- **History:** seed orders from `users.json` plus orders placed on this device. Placing an order can change persona (Aarav becomes Regular after his first order).
+
+## Architecture
+
+```
+packages/shared/   pure TypeScript, no React
+  data/            catalog, seed users and orders, homepage layouts (JSON)
+  logic/           pricing, persona, homepage layout, search, rules
+  store/           zustand store: current user, carts, placed orders
+  assistant/       tools, demo assistant, order confirmation, chat controller
+
+apps/web/          Next.js 16; app/api/chat is the only server code
+apps/mobile/       Expo SDK 58; tabs, assistant modal, same sections as web
+```
+
+```mermaid
+flowchart LR
+  H[Order history] --> P[resolvePersona] --> L["layouts.json<br/>sections for persona"] --> S["Sections filled<br/>from sources"] --> Page[Homepage]
+```
+
+- **Homepage:** `layouts.json` lists each persona's sections in order. Each section is filled from a source (e.g. buy-again, discounted). A variant appears once; out-of-stock items sink to the end.
+- **Assistant turn:** the app sends its message, cart and past orders to `/api/chat`. The server runs tools on a copy of the cart and returns text, cards and cart changes. The app applies the changes to its own store.
+- **Order confirmation:** an order is placed only after a summary of the same cart was shown in an earlier turn. The summary is used up once ordered.
+- **Money:** whole paise, one pricing function. Delivery is free from ₹199 (otherwise ₹25); the welcome coupon is ₹100 off a first order of ₹199 or more.
+- **Modes:** Claude when `ANTHROPIC_API_KEY` is set, otherwise a rule-based demo assistant. Both run the same tools.
 
 ## Key decisions
 
-- **Shared core, separate UI:** rules, data, state and assistant logic live in `packages/shared`.
-- **No backend:** catalog and shoppers are JSON; carts and orders live on the device.
-- **Persona is derived, never stored.**
-- **Money is integer paise;** only display code formats rupees.
-- **Assistant tools run on the server** against a cart copy; the client applies the changes.
-- **Orders need confirmation:** `confirm_order` only works after a summary of the same cart was shown.
-- **API key is server-only:** `ANTHROPIC_API_KEY` is read on the server and never reaches the apps.
+- **Shared core, separate UI:** rules and state are shared; components are per app.
+- **No backend:** catalog and shoppers are JSON; carts and orders stay on the device.
+- **Key stays on the server:** `ANTHROPIC_API_KEY` is read only by the route handler.
 
 ## Security
 
-- No secrets committed; `.env.example` has empty values; `.env*.local` is git-ignored.
-- `/api/chat` limits request size, transcript length and roles, and rate-limits per IP (per instance; add a host-level limit in production).
+- No secrets committed; `.env*.local` is git-ignored.
+- `/api/chat` limits request size, transcript length and roles, and rate-limits per IP.
 - CORS allows only `ALLOWED_ORIGINS`.
 
 ## Run
@@ -37,28 +76,9 @@ Requires Node 22 (`.nvmrc`) and pnpm.
 ```bash
 pnpm install
 pnpm dev:web       # http://localhost:3000
-pnpm dev:mobile    # Expo: press a (Android) or w (web); start dev:web first
+pnpm dev:mobile    # Expo; start dev:web first
 pnpm test && pnpm typecheck && pnpm lint
 ```
 
-- **Claude mode:** copy `.env.example` to `apps/web/.env.local` and set `ANTHROPIC_API_KEY`. Without a key, the assistant runs in demo mode.
-- **Demo shoppers** (Profile page): Aarav (New user), Meera (Regular), Rohan (Deal Seeker). "Reset demo" restores seed data.
-
-## Layout
-
-- `packages/shared/`: types, data, logic, cart store, assistant, tests
-- `apps/web/`: Next.js app
-- `apps/mobile/`: Expo Router app
-- `.github/workflows/`: CI (install, typecheck, lint, test, web build)
-
-## Tests
-
-- Shared: 66 unit tests (pricing, personas, layout, search, store, assistant, chat controller, data integrity).
-- Not automated: React components, the live Claude loop, mobile screens.
-
-## Known limitations
-
-- No real payments, delivery or accounts; orders stay on the device.
-- Stock is fixed seed data; conversations are lost on reload.
-- Photos are free-licence stand-ins, not exact brands (credits in `apps/web/public/images/products/CREDITS.md`).
-- Cart edits during the simulated payment are not blocked.
+- **Claude mode:** set `ANTHROPIC_API_KEY` in `apps/web/.env.local` (see `.env.example`).
+- **Shoppers:** switch on the Profile page; "Reset demo" restores seed data.
