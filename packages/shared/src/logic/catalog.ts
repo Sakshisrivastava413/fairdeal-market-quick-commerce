@@ -1,5 +1,6 @@
 import catalogData from "../data/products.json";
-import type { CatalogItem, Category, Product, Variant } from "../types";
+import type { CatalogItem, Category, Product, Promo, Variant } from "../types";
+import promoData from "../data/promos.json";
 
 /**
  * The only module that reads the catalog JSON. Everything else goes through
@@ -20,6 +21,7 @@ for (const variant of variants) {
 }
 
 export const getCategories = (): Category[] => categories;
+export const getPromos = (): Promo[] => promoData.promos as Promo[];
 export const getProducts = (): Product[] => products;
 export const getAllVariants = (): Variant[] => variants;
 

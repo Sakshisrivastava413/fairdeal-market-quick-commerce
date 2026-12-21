@@ -3,35 +3,138 @@
     "greeting": "Welcome to Fairdeal, {name}",
     "accent": "brand",
     "cardStyle": "large",
-    "assistantSuggestions": ["What's popular right now?", "Show me snacks for a movie night", "I want to order Coke"],
+    "assistantSuggestions": [
+      "What's popular right now?",
+      "Show me snacks for a movie night",
+      "I want to order Coke"
+    ],
     "sections": [
-      { "id": "welcome", "type": "banner", "banner": "welcome-coupon" },
-      { "id": "shop-by-category", "type": "categories", "title": "Shop by category" },
-      { "id": "trending", "type": "grid", "title": "Trending near you", "subtitle": "What Bengaluru is ordering today", "source": "trending", "limit": 8 },
-      { "id": "new-arrivals", "type": "carousel", "title": "New on Fairdeal", "source": "new-arrivals", "limit": 10 }
+      {
+        "id": "welcome",
+        "type": "banner",
+        "banner": "welcome-coupon"
+      },
+      {
+        "id": "shop-by-category",
+        "type": "categories",
+        "title": "Shop by category"
+      },
+      {
+        "id": "offers",
+        "type": "promos",
+        "promoIds": [
+          "masala-week",
+          "snack-night",
+          "dairy-fresh"
+        ]
+      },
+      {
+        "id": "trending",
+        "type": "grid",
+        "title": "Trending near you",
+        "subtitle": "What Bengaluru is ordering today",
+        "source": "trending",
+        "limit": 8
+      },
+      {
+        "id": "new-arrivals",
+        "type": "carousel",
+        "title": "New on Fairdeal",
+        "source": "new-arrivals",
+        "limit": 10
+      }
     ]
   },
   "regular": {
     "greeting": "Welcome back, {name}",
     "accent": "calm",
     "cardStyle": "compact",
-    "assistantSuggestions": ["Reorder my usuals", "Add milk and bread", "What's new in dairy?"],
+    "assistantSuggestions": [
+      "Reorder my usuals",
+      "Add milk and bread",
+      "What's new in dairy?"
+    ],
     "sections": [
-      { "id": "buy-again", "type": "carousel", "title": "Buy again", "subtitle": "Your regulars, one tap away", "source": "buy-again", "limit": 10 },
-      { "id": "recommended", "type": "grid", "title": "Picked for you", "subtitle": "Based on what you usually order", "source": "recommended", "limit": 8 },
-      { "id": "trending", "type": "carousel", "title": "Popular right now", "source": "trending", "limit": 10 }
+      {
+        "id": "buy-again",
+        "type": "carousel",
+        "title": "Buy again",
+        "subtitle": "Your regulars, one tap away",
+        "source": "buy-again",
+        "limit": 10
+      },
+      {
+        "id": "offers",
+        "type": "promos",
+        "promoIds": [
+          "dairy-fresh",
+          "masala-week",
+          "snack-night"
+        ]
+      },
+      {
+        "id": "recommended",
+        "type": "grid",
+        "title": "Picked for you",
+        "subtitle": "Based on what you usually order",
+        "source": "recommended",
+        "limit": 8
+      },
+      {
+        "id": "trending",
+        "type": "carousel",
+        "title": "Popular right now",
+        "source": "trending",
+        "limit": 10
+      }
     ]
   },
   "dealSeeker": {
     "greeting": "Hey {name}, today's savings are live",
     "accent": "deal",
     "cardStyle": "price-led",
-    "assistantSuggestions": ["Best deals on drinks", "Cheapest way to buy Coke", "Show value packs"],
+    "assistantSuggestions": [
+      "Best deals on drinks",
+      "Cheapest way to buy Coke",
+      "Show value packs"
+    ],
     "sections": [
-      { "id": "sale", "type": "banner", "banner": "sale-countdown" },
-      { "id": "biggest-savings", "type": "discount-strip", "title": "Biggest savings today", "source": "discounted", "limit": 6 },
-      { "id": "value-packs", "type": "carousel", "title": "Value packs", "subtitle": "Stock up and save more", "source": "value-packs", "limit": 10 },
-      { "id": "more-deals", "type": "grid", "title": "More deals for you", "source": "discounted", "limit": 12 }
+      {
+        "id": "sale",
+        "type": "banner",
+        "banner": "sale-countdown"
+      },
+      {
+        "id": "offers",
+        "type": "promos",
+        "promoIds": [
+          "masala-week",
+          "snack-night",
+          "dairy-fresh"
+        ]
+      },
+      {
+        "id": "biggest-savings",
+        "type": "discount-strip",
+        "title": "Biggest savings today",
+        "source": "discounted",
+        "limit": 6
+      },
+      {
+        "id": "value-packs",
+        "type": "carousel",
+        "title": "Value packs",
+        "subtitle": "Stock up and save more",
+        "source": "value-packs",
+        "limit": 10
+      },
+      {
+        "id": "more-deals",
+        "type": "grid",
+        "title": "More deals for you",
+        "source": "discounted",
+        "limit": 12
+      }
     ]
   }
 }

@@ -10,7 +10,7 @@ describe("getHomeLayout", () => {
     const layout = getHomeLayout(user("aarav"), []);
     expect(layout.persona.persona).toBe("new");
     expect(layout.greeting).toBe("Welcome to Fairdeal, Aarav");
-    expect(layout.sections.map((s) => s.id)).toEqual(["welcome", "shop-by-category", "trending", "new-arrivals"]);
+    expect(layout.sections.map((s) => s.id)).toEqual(["welcome", "shop-by-category", "offers", "trending", "new-arrivals"]);
   });
 
   it("leads with Buy Again for a Regular, most-ordered Variant first", () => {

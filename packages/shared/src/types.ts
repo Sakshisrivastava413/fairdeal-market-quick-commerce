@@ -133,6 +133,7 @@ export type Accent = "brand" | "calm" | "deal";
 export type SectionConfig =
   | { id: string; type: "banner"; banner: "welcome-coupon" | "sale-countdown" }
   | { id: string; type: "categories"; title: string }
+  | { id: string; type: "promos"; title?: string; promoIds: string[] }
   | {
       id: string;
       type: "carousel" | "grid" | "discount-strip";
@@ -141,6 +142,19 @@ export type SectionConfig =
       source: SectionSource;
       limit: number;
     };
+
+export interface Promo {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  cta: string;
+  /** Category the call to action opens. */
+  categoryId: string;
+  /** Placeholder artwork until real photography is added. */
+  emoji: string;
+  theme: { from: string; to: string; ink: string };
+}
 
 export interface PersonaLayoutConfig {
   /** "{name}" is replaced with the User's first name. */
@@ -154,6 +168,7 @@ export interface PersonaLayoutConfig {
 export type HomeSection =
   | { id: string; type: "banner"; banner: "welcome-coupon" | "sale-countdown" }
   | { id: string; type: "categories"; title: string; categories: Category[] }
+  | { id: string; type: "promos"; title?: string; promos: Promo[] }
   | {
       id: string;
       type: "carousel" | "grid" | "discount-strip";

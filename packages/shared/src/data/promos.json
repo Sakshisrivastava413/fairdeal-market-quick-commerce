@@ -1,0 +1,7 @@
+{
+  "promos": [
+    { "id": "masala-week", "eyebrow": "Spice week", "title": "Masala powders\nfrom ₹49", "subtitle": "Fresh-ground spices for everyday cooking.", "cta": "Shop masala", "categoryId": "staples", "emoji": "🌶️", "theme": { "from": "#F4A338", "to": "#E8762B", "ink": "#2B1A05" } },
+    { "id": "snack-night", "eyebrow": "Movie night", "title": "Snacks for\nevery craving", "subtitle": "Chips, namkeen and biscuits, delivered fast.", "cta": "Shop snacks", "categoryId": "snacks", "emoji": "🍿", "theme": { "from": "#1F2A44", "to": "#3B4F7A", "ink": "#FFFFFF" } },
+    { "id": "dairy-fresh", "eyebrow": "Morning essentials", "title": "Milk, bread\n& eggs at your door", "subtitle": "Stocked fresh every morning.", "cta": "Shop dairy", "categoryId": "dairy", "emoji": "🥛", "theme": { "from": "#9ED8C4", "to": "#2F9E7E", "ink": "#06291F" } }
+  ]
+}

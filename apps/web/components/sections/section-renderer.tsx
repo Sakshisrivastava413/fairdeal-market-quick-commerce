@@ -2,6 +2,7 @@ import type { CardStyle, HomeSection } from "@fairdeal/shared";
 import { CategoryTiles } from "./category-tiles";
 import { DiscountStrip } from "./discount-strip";
 import { ProductCarousel } from "./product-carousel";
+import { PromoCarousel } from "./promo-carousel";
 import { ProductGrid } from "./product-grid";
 import { SaleBanner } from "./sale-banner";
 import { WelcomeBanner } from "./welcome-banner";
@@ -14,6 +15,8 @@ export function SectionRenderer({ section, cardStyle }: { section: HomeSection; 
   switch (section.type) {
     case "banner":
       return section.banner === "welcome-coupon" ? <WelcomeBanner /> : <SaleBanner />;
+    case "promos":
+      return <PromoCarousel title={section.title} promos={section.promos} />;
     case "categories":
       return <CategoryTiles title={section.title} categories={section.categories} />;
     case "carousel":

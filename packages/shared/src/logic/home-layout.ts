@@ -10,6 +10,7 @@ import type {
   User,
 } from "../types";
 import {
+  getPromos,
   discountRatio,
   getAllVariants,
   getCatalogItem,
@@ -43,6 +44,11 @@ export function getHomeLayout(user: User, orderHistory: Order[]): HomeLayout {
   for (const section of config.sections) {
     if (section.type === "banner") {
       sections.push(section);
+      continue;
+    }
+    if (section.type === "promos") {
+      const promos = getPromos().filter((p) => section.promoIds.includes(p.id));
+      if (promos.length > 0) sections.push({ id: section.id, type: "promos", title: section.title, promos });
       continue;
     }
     if (section.type === "categories") {
