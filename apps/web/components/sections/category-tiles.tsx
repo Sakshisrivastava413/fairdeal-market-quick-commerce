@@ -7,7 +7,7 @@ import { SectionHeader } from "./section-header";
 export function CategoryTiles({ title, categories }: { title: string; categories: Category[] }) {
   const { openCategory } = useSheets();
   return (
-    <section>
+    <section id="shop-by-category" className="scroll-mt-24">
       <SectionHeader title={title} />
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
         {categories.map((c) => (

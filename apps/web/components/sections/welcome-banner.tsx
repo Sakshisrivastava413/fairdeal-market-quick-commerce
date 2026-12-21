@@ -1,5 +1,6 @@
 import { formatRupees, WELCOME_COUPON } from "@fairdeal/shared";
-import { Ticket } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Ticket } from "lucide-react";
 
 export function WelcomeBanner() {
   return (
@@ -17,6 +18,14 @@ export function WelcomeBanner() {
         <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-dashed border-white/50 bg-white/10 px-4 py-2.5">
           <span className="text-xs uppercase tracking-widest text-white/70">Code</span>
           <span className="font-mono text-lg font-bold tracking-wider">{WELCOME_COUPON.code}</span>
+        </div>
+        <div className="mt-5">
+          <Link
+            href="#shop-by-category"
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand-strong shadow-sm transition hover:bg-white/90"
+          >
+            Shop now <ArrowRight className="size-4" />
+          </Link>
         </div>
       </div>
       <div aria-hidden className="pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 select-none sm:block">
