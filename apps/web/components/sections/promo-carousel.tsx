@@ -23,7 +23,7 @@ export function PromoCarousel({ title, promos }: { title?: string; promos: Promo
           ))}
         </div>
         {promos.length > 1 && (
-          <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 gap-2 lg:flex">
+          <div className="absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 gap-2 lg:flex">
             {([-1, 1] as const).map((dir) => (
               <button
                 key={dir}
