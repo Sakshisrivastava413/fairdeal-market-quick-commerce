@@ -5,6 +5,7 @@ import {
   getSeedOrders,
   getUser,
   newestFirst,
+  newOrderId,
   resolvePersona,
   runDemoTurn,
   type CartLine,
@@ -39,28 +40,49 @@ export function OPTIONS() {
   return new Response(null, { status: 204, headers: CORS });
 }
 
+/**
+ * Request limits. The route is public and live mode spends model tokens, so the
+ * transcript a client sends back is bounded and must look like Messages API turns.
+ */
+const MAX_BODY_CHARS = 256_000;
+const MAX_TRANSCRIPT_ENTRIES = 150;
+const MAX_MESSAGE_CHARS = 2_000;
+const ROLES = new Set(["user", "assistant", "system"]);
+
 const isCartLine = (l: unknown): l is CartLine =>
   !!l && typeof (l as CartLine).variantId === "string" && Number.isInteger((l as CartLine).quantity);
+const isOrder = (o: unknown): o is Order =>
+  !!o && typeof (o as Order).placedAt === "string" && Array.isArray((o as Order).lines) && (o as Order).lines.every(isCartLine);
+const isEntry = (e: unknown) => !!e && ROLES.has((e as { role?: string }).role ?? "");
 
-function parseRequest(body: unknown): ChatRequest | null {
-  if (!body || typeof body !== "object") return null;
-  const b = body as Partial<ChatRequest>;
+function parseRequest(raw: string): ChatRequest | null {
+  if (raw.length > MAX_BODY_CHARS) return null;
+  let b: Partial<ChatRequest>;
+  try {
+    b = JSON.parse(raw) as Partial<ChatRequest>;
+  } catch {
+    return null;
+  }
   if (typeof b.userId !== "string" || typeof b.message !== "string") return null;
   const message = b.message.trim();
-  if (!message || message.length > 2000) return null;
+  const transcript = Array.isArray(b.transcript) ? b.transcript : [];
+  if (!message || message.length > MAX_MESSAGE_CHARS) return null;
+  if (transcript.length > MAX_TRANSCRIPT_ENTRIES || !transcript.every(isEntry)) return null;
   return {
     userId: b.userId,
     message,
-    transcript: Array.isArray(b.transcript) ? b.transcript : [],
+    transcript,
     cart: Array.isArray(b.cart) ? b.cart.filter(isCartLine) : [],
-    placedOrders: Array.isArray(b.placedOrders) ? (b.placedOrders as Order[]) : [],
+    placedOrders: Array.isArray(b.placedOrders) ? b.placedOrders.filter(isOrder) : [],
   };
 }
 
 export async function POST(request: Request) {
-  const req = parseRequest(await request.json().catch(() => null));
+  const req = parseRequest(await request.text());
   const user = req && getUser(req.userId);
-  if (!req || !user) return Response.json({ error: "Invalid request" }, { status: 400, headers: CORS });
+  if (!req || !user) {
+    return Response.json({ error: "Invalid request. If the conversation is very long, start a new one." }, { status: 400, headers: CORS });
+  }
 
   const orderHistory = [...req.placedOrders.filter((o) => o.userId === user.id), ...getSeedOrders(user.id)].sort(newestFirst);
   const ctx: ToolContext = {
@@ -72,7 +94,7 @@ export async function POST(request: Request) {
     confirmableFingerprint: findConfirmableFingerprint(req.transcript),
     actions: [],
     parts: [],
-    generateOrderId: () => `FD-${Date.now().toString(36).toUpperCase()}`,
+    generateOrderId: newOrderId,
   };
 
   try {

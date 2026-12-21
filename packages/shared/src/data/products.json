@@ -3,42 +3,36 @@
     {
       "id": "beverages",
       "name": "Beverages",
-      "image": "/images/categories/beverages.webp",
       "emoji": "🥤",
       "tint": "#E6F0FF"
     },
     {
       "id": "snacks",
       "name": "Snacks & Sweets",
-      "image": "/images/categories/snacks.webp",
       "emoji": "🍪",
       "tint": "#FFF1DC"
     },
     {
       "id": "dairy",
       "name": "Dairy, Bread & Eggs",
-      "image": "/images/categories/dairy.webp",
       "emoji": "🥛",
       "tint": "#EEF6FF"
     },
     {
       "id": "staples",
       "name": "Atta, Rice & Staples",
-      "image": "/images/categories/staples.webp",
       "emoji": "🌾",
       "tint": "#FBF3E4"
     },
     {
       "id": "household",
       "name": "Household",
-      "image": "/images/categories/household.webp",
       "emoji": "🧴",
       "tint": "#E9F7F1"
     },
     {
       "id": "personal-care",
       "name": "Personal Care",
-      "image": "/images/categories/personal-care.webp",
       "emoji": "🧼",
       "tint": "#F6ECFA"
     }

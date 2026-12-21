@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   cartFingerprint,
+  confirmedByCardNote,
   executeTool,
   findConfirmableFingerprint,
   getSeedOrders,
@@ -40,8 +41,8 @@ describe("assistant tools", () => {
 
   it("rejects unknown variants and invalid quantities", () => {
     expect(executeTool("add_to_cart", { variant_id: "nope", quantity: 1 }, context()).isError).toBe(true);
-    expect(executeTool("add_to_cart", { variant_id: "maggi-70g", quantity: 0 }, context()).isError).toBe(true);
-    expect(executeTool("update_cart_item", { variant_id: "maggi-70g", quantity: -1 }, context()).isError).toBe(true);
+    expect(executeTool("add_to_cart", { variant_id: "kurkure-masala-75g", quantity: 0 }, context()).isError).toBe(true);
+    expect(executeTool("update_cart_item", { variant_id: "kurkure-masala-75g", quantity: -1 }, context()).isError).toBe(true);
   });
 
   it("ranks Discounts first for a Deal Seeker's search", () => {
@@ -58,7 +59,7 @@ describe("assistant tools", () => {
 });
 
 describe("order confirmation guard", () => {
-  const cart: CartLine[] = [{ variantId: "maggi-70g", quantity: 2 }];
+  const cart: CartLine[] = [{ variantId: "kurkure-masala-75g", quantity: 2 }];
 
   it("refuses to place an order with no earlier summary", () => {
     const ctx = context({ cart: [...cart] });
@@ -73,7 +74,7 @@ describe("order confirmation guard", () => {
   });
 
   it("refuses when the cart changed since the summary", () => {
-    const ctx = context({ cart: [...cart], confirmableFingerprint: cartFingerprint([{ variantId: "maggi-70g", quantity: 1 }]) });
+    const ctx = context({ cart: [...cart], confirmableFingerprint: cartFingerprint([{ variantId: "kurkure-masala-75g", quantity: 1 }]) });
     expect(executeTool("confirm_order", {}, ctx).isError).toBe(true);
   });
 
@@ -127,5 +128,33 @@ describe("demo assistant: the brief's Coke conversation", () => {
     expect(t.text).toMatch(/out of stock right now, so I skipped it/);
     expect(ctx.cart.length).toBeGreaterThan(0);
     expect(ctx.cart.some((l) => l.variantId === "amul-butter-500g")).toBe(false);
+  });
+});
+
+describe("confirmation follow-ups", () => {
+  const cart: CartLine[] = [{ variantId: "coca-cola-750ml", quantity: 2 }];
+  const summaryShown = () => {
+    const ctx = context({ cart: [...cart] });
+    return runDemoTurn("checkout", [], ctx).entries;
+  };
+
+  it("treats 'yes' as confirming a summary of the same cart", () => {
+    const transcript = summaryShown();
+    const ctx = context({ cart: [...cart], confirmableFingerprint: findConfirmableFingerprint(transcript) });
+    const t = runDemoTurn("yes", transcript, ctx);
+    expect(t.text).toMatch(/has been placed successfully/);
+    expect(ctx.actions.map((a) => a.type)).toEqual(["place_order"]);
+  });
+
+  it("uses up a summary once its order is placed", () => {
+    const transcript = summaryShown();
+    const ctx = context({ cart: [...cart], confirmableFingerprint: findConfirmableFingerprint(transcript) });
+    const placedTurn = runDemoTurn("confirm", transcript, ctx).entries;
+    expect(findConfirmableFingerprint([...transcript, ...placedTurn])).toBeNull();
+  });
+
+  it("uses up a summary confirmed with the card's button", () => {
+    const transcript = [...summaryShown(), { role: "user", content: confirmedByCardNote("FD-1") }];
+    expect(findConfirmableFingerprint(transcript)).toBeNull();
   });
 });

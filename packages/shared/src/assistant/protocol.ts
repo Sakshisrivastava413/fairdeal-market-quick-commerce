@@ -45,3 +45,10 @@ export function cartFingerprint(cart: CartLine[]): string {
     .map((l) => `${l.variantId}:${l.quantity}`)
     .join(",");
 }
+
+/** Transcript note added when the shopper taps Confirm on a summary card (no model turn involved). */
+export const confirmedByCardNote = (orderId: string): string =>
+  `(I tapped Confirm on the order summary. Order ${orderId} was placed.)`;
+
+export const isConfirmedByCardNote = (content: unknown): boolean =>
+  typeof content === "string" && content.startsWith("(I tapped Confirm on the order summary.");

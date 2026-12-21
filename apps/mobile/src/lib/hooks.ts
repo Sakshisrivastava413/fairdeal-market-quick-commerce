@@ -1,6 +1,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { useStore } from "zustand";
 import {
+  DEFAULT_USER_ID,
   getHomeLayout,
   getUser,
   priceCart,
@@ -41,7 +42,7 @@ export const shopActions = () => shopStore.getState();
 
 export function useCurrentUser(): User {
   const id = useShop((s) => s.currentUserId);
-  return useMemo(() => getUser(id) ?? (getUser("aarav") as User), [id]);
+  return useMemo(() => getUser(id) ?? (getUser(DEFAULT_USER_ID) as User), [id]);
 }
 
 export function useCart(): CartLine[] {

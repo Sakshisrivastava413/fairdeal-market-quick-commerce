@@ -51,10 +51,12 @@ const initialData = (): ShopData => ({
   placedOrders: {},
 });
 
-const defaultOrderId = () =>
-  `FD-${Date.now().toString(36).toUpperCase()}${Math.floor(Math.random() * 36 ** 2)
-    .toString(36)
-    .toUpperCase()}`;
+/** Order ids like "FD-MJ3K2P9QX4": a timestamp plus a random suffix, so two Orders in the same millisecond differ. */
+export const newOrderId = (): string =>
+  `FD-${Date.now().toString(36)}${Math.floor(Math.random() * 36 ** 3).toString(36)}`.toUpperCase();
+
+/** Drops Cart lines whose Variant is no longer in the catalog (e.g. a Cart saved before a Product was removed). */
+const knownLines = (lines: CartLine[]): CartLine[] => lines.filter((l) => getVariant(l.variantId));
 
 /** Validates a Variant can go into a Cart: it exists and is in stock. */
 function checkVariant(variantId: string): CartResult {
@@ -67,7 +69,7 @@ function checkVariant(variantId: string): CartResult {
 const isValidQuantity = (q: number) => Number.isInteger(q) && q >= 0;
 
 export function createShopStore(options: ShopStoreOptions = {}) {
-  const { storage, now = () => new Date(), generateOrderId = defaultOrderId } = options;
+  const { storage, now = () => new Date(), generateOrderId = newOrderId } = options;
 
   const creator = (
     set: (partial: Partial<ShopData> | ((s: ShopState) => Partial<ShopData>)) => void,
@@ -128,12 +130,11 @@ export function createShopStore(options: ShopStoreOptions = {}) {
 
       placeOrder(options) {
         const state = get();
-        const cart = cartOf(state);
-        if (cart.length === 0) return { ok: false, reason: "empty_cart" };
+        const lines = toOrderLines(cartOf(state));
+        if (lines.length === 0) return { ok: false, reason: "empty_cart" };
 
         const userId = state.currentUserId;
         const isFirstOrder = selectOrderHistory(state, userId).length === 0;
-        const lines = toOrderLines(cart);
         const order: Order = {
           id: options?.orderId ?? generateOrderId(),
           userId,
@@ -164,6 +165,12 @@ export function createShopStore(options: ShopStoreOptions = {}) {
       version: 1,
       storage: createJSONStorage(() => storage),
       partialize: ({ currentUserId, carts, placedOrders }): ShopData => ({ currentUserId, carts, placedOrders }),
+      // Saved state can predate catalog changes: keep only Variants that still exist.
+      merge: (persisted, current) => {
+        const saved = persisted as Partial<ShopData>;
+        const carts = Object.fromEntries(Object.entries(saved.carts ?? {}).map(([id, lines]) => [id, knownLines(lines)]));
+        return { ...current, ...saved, carts };
+      },
     }),
   );
 }

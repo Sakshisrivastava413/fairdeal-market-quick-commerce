@@ -1,8 +1,9 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import layouts from "../src/data/layouts.json";
 import usersData from "../src/data/users.json";
 import {
-  getAllVariants, getCategories, getCategory, getProduct, getProducts, getVariant, getVariantsOf,
+  getAllVariants, getCategories, getCategory, getProduct, getProducts, getPromos, getVariant, getVariantsOf,
   isProductOutOfStock, isValuePack,
 } from "../src/index";
 
@@ -47,5 +48,22 @@ describe("seed data integrity", () => {
     const pack = getVariant("lays-classic-52g-x5");
     expect(pack?.outOfStock && isValuePack(pack)).toBe(true); // a Value Pack
     expect(isProductOutOfStock("tropicana-orange")).toBe(true); // a whole Product
+  });
+
+  it("has a photo for every Product and promo, on web and in the mobile bundle", () => {
+    const mobileMap = readFileSync(new URL("../../../apps/mobile/src/lib/images.ts", import.meta.url), "utf8");
+    const paths = [...getProducts().map((p) => p.image), ...getPromos().flatMap((p) => (p.image ? [p.image] : []))];
+    for (const path of paths) {
+      expect(existsSync(new URL(`../../../apps/web/public${path}`, import.meta.url)), `web ${path}`).toBe(true);
+      expect(mobileMap.includes(JSON.stringify(path)), `mobile ${path}`).toBe(true);
+    }
+  });
+
+  it("links promos to real categories and layouts to real promos", () => {
+    const promoIds = new Set(getPromos().map((p) => p.id));
+    for (const promo of getPromos()) expect(getCategory(promo.categoryId), promo.id).toBeDefined();
+    for (const layout of Object.values(layouts)) {
+      for (const s of layout.sections) if ("promoIds" in s) for (const id of s.promoIds ?? []) expect(promoIds.has(id), id).toBe(true);
+    }
   });
 });

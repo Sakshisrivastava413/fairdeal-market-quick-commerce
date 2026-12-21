@@ -4,7 +4,7 @@ import { discountPercent, formatRupees, getVariantsOf, hasDiscount, type CardSty
 import { AddControl } from "./add-control";
 import { PriceTag } from "./price-tag";
 import { ProductArt } from "./product-art";
-import { base, cardShadow, colors, radii } from "../lib/theme";
+import { cardShadow, colors, radii } from "../lib/theme";
 
 /**
  * One product card in three presentations, as on the web: large (image-led),

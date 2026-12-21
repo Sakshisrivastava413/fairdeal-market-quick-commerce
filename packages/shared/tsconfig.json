@@ -1,4 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Node types are for the tests (data-integrity reads files); src stays platform-free.
+    "types": ["node"]
+  },
   "include": ["src", "test"]
 }

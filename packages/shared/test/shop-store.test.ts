@@ -106,4 +106,18 @@ describe("shop store", () => {
     expect(saved.state).toEqual({ currentUserId: "aarav", carts: { aarav: [{ variantId: "kurkure-masala-75g", quantity: 1 }] }, placedOrders: {} });
     expect(saved.version).toBe(1);
   });
+
+  it("drops saved Cart lines whose Variant left the catalog, and never places an empty Order", () => {
+    const storage = memoryStorage();
+    storage.data.set(
+      "fairdeal-shop",
+      JSON.stringify({ state: { currentUserId: "aarav", carts: { aarav: [{ variantId: "removed-1l", quantity: 3 }, { variantId: "lays-classic-52g", quantity: 1 }] }, placedOrders: {} }, version: 1 }),
+    );
+    const s = createShopStore({ storage }).getState();
+    expect(selectCart(s)).toEqual([{ variantId: "lays-classic-52g", quantity: 1 }]);
+
+    const stale = createShopStore();
+    stale.setState({ carts: { aarav: [{ variantId: "removed-1l", quantity: 3 }] } });
+    expect(stale.getState().placeOrder()).toEqual({ ok: false, reason: "empty_cart" });
+  });
 });

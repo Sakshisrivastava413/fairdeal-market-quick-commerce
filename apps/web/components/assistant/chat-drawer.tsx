@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { ArrowUp, Sparkles, X } from "lucide-react";
 import { useHomeLayout, useHydrated } from "@/lib/hooks";
 import { ChatPartView } from "./chat-parts";
-import { useChat, type UiMessage } from "./chat-provider";
+import type { ChatMessage } from "@fairdeal/shared";
+import { useChat } from "./chat-provider";
 
 export function ChatDrawer() {
   const hydrated = useHydrated();
@@ -136,7 +137,7 @@ function Drawer() {
   );
 }
 
-function Message({ message, latest }: { message: UiMessage; latest: boolean }) {
+function Message({ message, latest }: { message: ChatMessage; latest: boolean }) {
   if (message.role === "user") {
     return (
       <div className="flex animate-fade justify-end">

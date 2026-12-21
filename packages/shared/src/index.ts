@@ -13,3 +13,4 @@ export * from "./assistant/protocol";
 export * from "./assistant/tools";
 export * from "./assistant/prompt";
 export * from "./assistant/conversation";
+export * from "./assistant/chat-controller";

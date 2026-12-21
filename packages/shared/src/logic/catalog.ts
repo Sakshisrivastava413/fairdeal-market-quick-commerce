@@ -2,11 +2,6 @@ import catalogData from "../data/products.json";
 import type { CatalogItem, Category, Product, Promo, Variant } from "../types";
 import promoData from "../data/promos.json";
 
-/**
- * The only module that reads the catalog JSON. Everything else goes through
- * these functions, so the data source can later become an API (ADR-0002).
- */
-
 const categories = catalogData.categories as Category[];
 const products = catalogData.products as Product[];
 const variants = catalogData.variants as Variant[];

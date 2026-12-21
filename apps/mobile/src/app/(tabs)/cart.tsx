@@ -7,7 +7,7 @@ import { DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, type Order } from "
 import { AddControl } from "../../components/add-control";
 import { ProductArt } from "../../components/product-art";
 import { FreeDeliveryNote, PriceBreakdown } from "../../components/summary";
-import { shopActions, useCart, useCartSummary, useCurrentUser, useHydrated } from "../../lib/hooks";
+import { shopActions, useCart, useCartCount, useCartSummary, useCurrentUser, useHydrated } from "../../lib/hooks";
 import { shopStore } from "../../lib/store";
 import { AskButton } from "../../components/ask-button";
 import { base, cardShadow, colors, radii } from "../../lib/theme";
@@ -24,6 +24,7 @@ export default function CartScreen() {
   const [payment, setPayment] = useState<(typeof PAYMENT)[number]["id"]>("upi");
   const [processing, setProcessing] = useState(false);
   const cart = useCart();
+  const count = useCartCount();
   const summary = useCartSummary();
   const user = useCurrentUser();
 
@@ -86,7 +87,7 @@ export default function CartScreen() {
 
         <View style={[styles.card, cardShadow]}>
           <Text style={styles.cardTitle}>
-            Your cart · {cart.length} {cart.length === 1 ? "item" : "items"}
+            Your cart · {count} {count === 1 ? "item" : "items"}
           </Text>
           {cart.map((line) => {
             const item = getCatalogItem(line.variantId);

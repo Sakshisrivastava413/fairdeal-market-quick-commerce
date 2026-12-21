@@ -36,7 +36,9 @@ export async function runLiveTurn(transcript: MessageParam[], ctx: ToolContext):
       // If a safety classifier declines, the API re-runs the turn on a fallback model.
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+      // Automatic caching: each step and turn re-reads the conversation so far from cache.
+      cache_control: { type: "ephemeral" },
+      system: SYSTEM_PROMPT,
       tools: TOOLS,
       messages,
     });
@@ -48,7 +50,9 @@ export async function runLiveTurn(transcript: MessageParam[], ctx: ToolContext):
       return { text: "Sorry, I can't help with that. I can help you find products, manage your cart, or check out.", transcript: messages };
     }
     if (response.stop_reason === "pause_turn") continue;
-    if (response.stop_reason !== "tool_use") break; // end_turn, max_tokens, stop_sequence
+    if (response.stop_reason !== "tool_use") {
+      return { text: texts.join("\n\n") || "Done. Anything else?", transcript: messages }; // end_turn, max_tokens
+    }
 
     const results: Anthropic.Beta.Messages.BetaToolResultBlockParam[] = [];
     for (const block of response.content) {
@@ -61,5 +65,7 @@ export async function runLiveTurn(transcript: MessageParam[], ctx: ToolContext):
     messages.push({ role: "user", content: results });
   }
 
-  return { text: texts.join("\n\n") || "Done. Anything else?", transcript: messages };
+  // Out of steps: say so rather than implying the request was finished.
+  console.warn("Assistant turn hit MAX_STEPS");
+  return { text: "Sorry, that took longer than expected. Please check your cart and try again.", transcript: messages };
 }

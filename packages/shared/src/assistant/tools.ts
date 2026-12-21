@@ -3,6 +3,7 @@ import { discountPercent, findAlternatives, getCatalogItem, getVariantsOf } from
 import { buyAgain } from "../logic/home-layout";
 import { formatRupees } from "../logic/money";
 import { priceCart } from "../logic/pricing";
+import { DELIVERY_ETA_MINUTES } from "../logic/rules";
 import { searchProducts } from "../logic/search";
 import { cartFingerprint, type CartAction, type ChatPart } from "./protocol";
 
@@ -230,7 +231,7 @@ export function executeTool(name: string, input: Record<string, unknown>, ctx: T
       const orderId = ctx.generateOrderId();
       ctx.actions.push({ type: "place_order", orderId, cartFingerprint: ctx.confirmableFingerprint });
       ctx.parts.push({ type: "order_placed", orderId });
-      return ok({ placed: true, order_id: orderId, eta: "Arriving in 10 minutes" });
+      return ok({ placed: true, order_id: orderId, eta: `Arriving in ${DELIVERY_ETA_MINUTES} minutes` });
     }
 
     default:

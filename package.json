@@ -7,8 +7,10 @@
   },
   "scripts": {
     "dev:web": "pnpm --filter @fairdeal/web dev",
+    "dev:mobile": "pnpm --filter @fairdeal/mobile start",
     "build:web": "pnpm --filter @fairdeal/web build",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
   }
 }

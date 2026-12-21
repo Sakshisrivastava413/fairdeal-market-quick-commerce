@@ -2,6 +2,8 @@ import { getCatalogItem } from "../logic/catalog";
 import { formatRupees } from "../logic/money";
 import { priceCart } from "../logic/pricing";
 import { searchProducts } from "../logic/search";
+import { DELIVERY_ETA_MINUTES } from "../logic/rules";
+import { cartFingerprint, isConfirmedByCardNote } from "./protocol";
 import { executeTool, variantsOfProductOf, type ToolContext, type ToolResult } from "./tools";
 
 /**
@@ -33,14 +35,22 @@ function parseJson(text: unknown): Record<string, unknown> | null {
   }
 }
 
-/** The cart fingerprint of the last Order Summary shown in the transcript, if any. */
+/**
+ * The cart fingerprint of the last Order Summary in the transcript that has not
+ * been used yet. Placing an Order uses it up, so a later identical Cart needs a
+ * fresh summary. The transcript comes from the client, so this guards against
+ * the model confirming on its own, not against a tampering client (which applies
+ * cart changes itself anyway).
+ */
 export function findConfirmableFingerprint(transcript: unknown[]): string | null {
   let fingerprint: string | null = null;
   for (const entry of transcript as Entry[]) {
+    if (isConfirmedByCardNote(entry.content)) fingerprint = null;
     for (const block of blocksOf(entry)) {
       if (block.type !== "tool_result") continue;
       const data = parseJson(block.content);
       if (data?.kind === "order_summary" && typeof data.cart_fingerprint === "string") fingerprint = data.cart_fingerprint;
+      if (data?.placed === true) fingerprint = null;
     }
   }
   return fingerprint;
@@ -98,13 +108,16 @@ export function runDemoTurn(message: string, transcript: unknown[], ctx: ToolCon
   };
 
   const text = message.trim().toLowerCase();
+  const saysYes = /\b(yes|yep|yeah|sure|ok|okay)\b/.test(text);
+  // "Yes" answers "Would you like to confirm?" when a summary of this exact Cart is waiting.
+  const summaryWaiting = ctx.confirmableFingerprint !== null && ctx.confirmableFingerprint === cartFingerprint(ctx.cart);
 
-  if (/\b(confirm|place (the |my )?order)\b/.test(text)) {
+  if (/\b(confirm|place (the |my )?order)\b/.test(text) || (saysYes && summaryWaiting)) {
     const r = call("confirm_order");
-    return reply(r.isError ? String(r.data.error) : `Your order ${r.data.order_id} has been placed successfully! It's arriving in 10 minutes.`);
+    return reply(r.isError ? String(r.data.error) : `Your order ${r.data.order_id} has been placed successfully! It's arriving in ${DELIVERY_ETA_MINUTES} minutes.`);
   }
 
-  if (/\b(checkout|check out|proceed|that'?s all|yes|yep|yeah|sure|ok|okay)\b/.test(text) && ctx.cart.length > 0) {
+  if ((saysYes || /\b(checkout|check out|proceed|that'?s all)\b/.test(text)) && ctx.cart.length > 0) {
     const r = call("show_order_summary");
     return reply(r.isError ? String(r.data.error) : `Here's your order summary. The total is ${r.data.total}. Would you like to confirm your order?`);
   }
@@ -151,7 +164,8 @@ export function runDemoTurn(message: string, transcript: unknown[], ctx: ToolCon
     const first = results[0];
     if (first) candidates = first.variants.map((v) => v.id);
   }
-  if (candidates.length === 0) candidates = lastShownVariantIds(transcript).length ? variantsOfProductOf(lastShownVariantIds(transcript)[0] ?? "").map((v) => v.id) : [];
+  // Follow-ups like "add two 750 ml" refer to the product shown last.
+  if (candidates.length === 0) candidates = variantsOfProductOf(lastShownVariantIds(transcript)[0] ?? "").map((v) => v.id);
 
   if (candidates.length === 0) {
     const r = call("search_products", { query: query || text });

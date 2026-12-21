@@ -1,10 +1,5 @@
 import type { Paise } from "../types";
 
-/**
- * Business rules in one place. Changing a threshold here changes it for
- * web, mobile and the Assistant alike.
- */
-
 /** Delivery is free when the total after Discounts reaches this amount. */
 export const FREE_DELIVERY_THRESHOLD: Paise = 19_900;
 

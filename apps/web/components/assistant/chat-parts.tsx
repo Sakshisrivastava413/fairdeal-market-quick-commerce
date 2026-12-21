@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { CheckCircle2, ChevronRight, Clock, ShoppingBag } from "lucide-react";
-import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, priceCart, type ChatPart } from "@fairdeal/shared";
+import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, type ChatPart } from "@fairdeal/shared";
 import { FreeDeliveryProgress, PriceBreakdown } from "@/components/checkout/order-summary";
 import { AddControl } from "@/components/commerce/add-control";
 import { PriceTag } from "@/components/commerce/price-tag";
 import { ProductArt } from "@/components/commerce/product-art";
-import { useCart, useCartCount, useCartSummary, useOrderHistory, useShop } from "@/lib/hooks";
+import { useCart, useCartCount, useCartSummary, useShop } from "@/lib/hooks";
 import { useChat } from "./chat-provider";
 
 /** Renders the rich content attached to an Assistant message. */
@@ -92,13 +92,10 @@ function CartCard() {
 }
 
 function OrderSummaryCard({ fingerprint }: { fingerprint: string }) {
-  const cart = useCart();
-  const history = useOrderHistory();
+  // While the Cart is unchanged, the live Cart is exactly what was reviewed.
+  const current = cartFingerprint(useCart()) === fingerprint;
+  const summary = useCartSummary();
   const { confirmFromCard } = useChat();
-  const placed = useShop((s) => (s.placedOrders[s.currentUserId] ?? []).some((o) => cartFingerprint(o.lines) === fingerprint));
-  const current = cartFingerprint(cart) === fingerprint;
-  // Price what was reviewed: the live Cart while it is unchanged.
-  const summary = priceCart(cart, { isFirstOrder: history.length === 0 });
 
   return (
     <div className="rounded-2xl border border-brand/20 bg-surface p-4 shadow-card">
@@ -116,7 +113,7 @@ function OrderSummaryCard({ fingerprint }: { fingerprint: string }) {
         </>
       ) : (
         <p className="text-sm text-ink-muted">
-          {placed ? "This order was placed." : "Your cart changed since this summary. Ask me for a new one."}
+          This summary is no longer current. Ask me for a new one if you need it.
         </p>
       )}
     </div>

@@ -3,7 +3,8 @@ import { View, Text, Pressable, ScrollView, TextInput, StyleSheet, KeyboardAvoid
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useChat, type UiMessage } from "../assistant/chat-provider";
+import type { ChatMessage } from "@fairdeal/shared";
+import { useChat } from "../assistant/chat";
 import { ChatPartView } from "../assistant/chat-parts";
 import { useHomeLayout } from "../lib/hooks";
 import { colors, radii, base } from "../lib/theme";
@@ -13,7 +14,7 @@ import { colors, radii, base } from "../lib/theme";
  * first, then opens the destination, so the shopper lands on the new screen.
  */
 export default function AssistantScreen() {
-  const { conversation, send, confirmFromCard } = useChat();
+  const { conversation, send } = useChat();
   const layout = useHomeLayout();
   const [draft, setDraft] = useState("");
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -70,7 +71,7 @@ export default function AssistantScreen() {
             </View>
           )}
           {conversation.messages.map((m, i) => (
-            <MessageView key={m.id} message={m} latest={i === lastAssistant} onNavigate={navigateFromChat} onConfirm={confirmFromCard} />
+            <MessageView key={m.id} message={m} latest={i === lastAssistant} onNavigate={navigateFromChat} />
           ))}
           {conversation.pending && (
             <View style={styles.typing} accessibilityLabel="Assistant is typing">
@@ -110,12 +111,10 @@ function MessageView({
   message,
   latest,
   onNavigate,
-  onConfirm: _onConfirm,
 }: {
-  message: UiMessage;
+  message: ChatMessage;
   latest: boolean;
   onNavigate: (href: string) => void;
-  onConfirm: (fingerprint: string) => void;
 }) {
   if (message.role === "user") {
     return (

@@ -16,7 +16,7 @@ import { AddControl } from "@/components/commerce/add-control";
 import { ProductArt } from "@/components/commerce/product-art";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useShopStore } from "@/components/providers/shop-provider";
-import { useCart, useCartSummary, useCurrentUser, useHydrated, usePersona, useShopActions } from "@/lib/hooks";
+import { useCart, useCartCount, useCartSummary, useCurrentUser, useHydrated, usePersona, useShopActions } from "@/lib/hooks";
 import { OrderConfirmation } from "./order-confirmation";
 import { FreeDeliveryProgress, PriceBreakdown } from "./order-summary";
 
@@ -53,6 +53,7 @@ export function CheckoutScreen() {
 
 function Checkout({ onPlaced }: { onPlaced: (s: PlacedOrderState) => void }) {
   const cart = useCart();
+  const count = useCartCount();
   const summary = useCartSummary();
   const user = useCurrentUser();
   const persona = usePersona();
@@ -79,7 +80,7 @@ function Checkout({ onPlaced }: { onPlaced: (s: PlacedOrderState) => void }) {
       <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Checkout</h1>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
         <div className="space-y-4">
-          <Card title={`Your cart · ${cart.length} ${cart.length === 1 ? "item" : "items"}`}>
+          <Card title={`Your cart · ${count} ${count === 1 ? "item" : "items"}`}>
             <ul className="divide-y divide-line">
               {cart.map((line) => {
                 const item = getCatalogItem(line.variantId);

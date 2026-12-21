@@ -1,14 +1,13 @@
 import { View, Text, Pressable, ScrollView, StyleSheet } from "react-native";
-import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { cartFingerprint, formatRupees, getCatalogItem, priceCart, type ChatPart, DELIVERY_ETA_MINUTES } from "@fairdeal/shared";
+import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, type ChatPart } from "@fairdeal/shared";
 import { AddControl } from "../components/add-control";
 import { PriceBreakdown, FreeDeliveryNote } from "../components/summary";
 import { PriceTag } from "../components/price-tag";
 import { ProductArt } from "../components/product-art";
-import { useCart, useCartSummary, useOrderHistory, useShop } from "../lib/hooks";
+import { useCart, useCartSummary, useShop } from "../lib/hooks";
 import { base, cardShadow, colors, radii } from "../lib/theme";
-import { useChat } from "./chat-provider";
+import { useChat } from "./chat";
 
 /** Rich content attached to an assistant message. */
 export function ChatPartView({ part, latest, onNavigate }: { part: ChatPart; latest: boolean; onNavigate: (href: string) => void }) {
@@ -86,12 +85,9 @@ function CartCard({ onNavigate }: { onNavigate: (href: string) => void }) {
 }
 
 function OrderSummaryCard({ fingerprint }: { fingerprint: string }) {
-  const cart = useCart();
-  const history = useOrderHistory();
+  const current = cartFingerprint(useCart()) === fingerprint;
+  const summary = useCartSummary();
   const { confirmFromCard } = useChat();
-  const placed = useShop((s) => (s.placedOrders[s.currentUserId] ?? []).some((o) => cartFingerprint(o.lines) === fingerprint));
-  const current = cartFingerprint(cart) === fingerprint;
-  const summary = priceCart(cart, { isFirstOrder: history.length === 0 });
 
   return (
     <View style={[styles.card, styles.summary, cardShadow]}>
@@ -109,7 +105,7 @@ function OrderSummaryCard({ fingerprint }: { fingerprint: string }) {
           </Pressable>
         </>
       ) : (
-        <Text style={base.muted}>{placed ? "This order was placed." : "Your cart changed since this summary. Ask me for a new one."}</Text>
+        <Text style={base.muted}>This summary is no longer current. Ask me for a new one if you need it.</Text>
       )}
     </View>
   );
