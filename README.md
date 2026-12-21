@@ -9,8 +9,8 @@ A demo grocery store (Next.js web + Expo mobile) with a homepage that adapts to 
 Three recordings, in the order they were made:
 
 1. [Web](https://drive.google.com/file/d/16HMwxPedE8bGIo6dVUzGJTq3LF63veTk/view?usp=sharing) 
-2. [Web mobile](https://drive.google.com/file/d/14OhIbtIG7EVCKGu5-rqILPV0inAr-G7b/view?usp=sharing)
-3. [Android device](https://drive.google.com/file/d/1tHbNIZEHq3I1NaakT2LpA-wYf1dgOkdM/view?usp=sharing) 
+2. [Web mobile](https://drive.google.com/file/d/1tHbNIZEHq3I1NaakT2LpA-wYf1dgOkdM/view?usp=sharing)
+3. [Android device](https://drive.google.com/file/d/14OhIbtIG7EVCKGu5-rqILPV0inAr-G7b/view?usp=sharing) 
 
 ## Where to start
 
