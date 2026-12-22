@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CheckCircle2, ChevronRight, Clock, ShoppingBag } from "lucide-react";
-import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, type ChatPart } from "@fairdeal/shared";
+import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, resolveLines, type ChatPart } from "@fairdeal/shared";
 import { FreeDeliveryProgress, PriceBreakdown } from "@/components/checkout/order-summary";
 import { AddControl } from "@/components/commerce/add-control";
 import { PriceTag } from "@/components/commerce/price-tag";
@@ -65,17 +65,14 @@ function CartCard() {
         <span className="text-sm font-bold tabular-nums">{formatRupees(summary.itemTotal)}</span>
       </div>
       <ul className="mt-2 space-y-1 text-xs text-ink-muted">
-        {cart.slice(0, 4).map((line) => {
-          const item = getCatalogItem(line.variantId);
-          return item ? (
-            <li key={line.variantId} className="flex justify-between gap-2">
-              <span className="truncate">
-                {item.product.name} {item.variant.label}
-              </span>
-              <span className="shrink-0">× {line.quantity}</span>
-            </li>
-          ) : null;
-        })}
+        {resolveLines(cart).slice(0, 4).map(({ line, item }) => (
+          <li key={line.variantId} className="flex justify-between gap-2">
+            <span className="truncate">
+              {item.product.name} {item.variant.label}
+            </span>
+            <span className="shrink-0">× {line.quantity}</span>
+          </li>
+        ))}
         {cart.length > 4 && <li>+ {cart.length - 4} more</li>}
       </ul>
       <div className="mt-3">

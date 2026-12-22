@@ -1,6 +1,6 @@
 import { View, Text, Pressable, ScrollView, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, type ChatPart } from "@fairdeal/shared";
+import { cartFingerprint, DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, resolveLines, type ChatPart } from "@fairdeal/shared";
 import { AddControl } from "../components/add-control";
 import { PriceBreakdown, FreeDeliveryNote } from "../components/summary";
 import { PriceTag } from "../components/price-tag";
@@ -63,16 +63,15 @@ function CartCard({ onNavigate }: { onNavigate: (href: string) => void }) {
         </Text>
         <Text style={styles.cardTitle}>{formatRupees(summary.itemTotal)}</Text>
       </View>
-      {cart.slice(0, 4).map((line) => {
-        const item = getCatalogItem(line.variantId);
-        return item ? (
+      {resolveLines(cart).slice(0, 4).map(({ line, item }) => {
+        return (
           <View key={line.variantId} style={styles.row}>
             <Text numberOfLines={1} style={[base.muted, { flex: 1 }]}>
               {item.product.name} {item.variant.label}
             </Text>
             <Text style={base.muted}>× {line.quantity}</Text>
           </View>
-        ) : null;
+        );
       })}
       {cart.length > 4 && <Text style={base.subtle}>+ {cart.length - 4} more</Text>}
       <FreeDeliveryNote summary={summary} />

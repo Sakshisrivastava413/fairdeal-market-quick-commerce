@@ -2,22 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { Flame } from "lucide-react";
-import { discountPercent, getAllVariants } from "@fairdeal/shared";
+import { discountPercent, getAllVariants, msUntilMidnight } from "@fairdeal/shared";
 import { useSheets } from "@/components/commerce/sheets";
 
 const maxDiscount = Math.max(...getAllVariants().filter((v) => !v.outOfStock).map(discountPercent));
 
 /** Time left until midnight, local time. Rendered only after hydration, so no mismatch. */
 function useCountdown() {
-  const remaining = () => {
-    const now = new Date();
-    const end = new Date(now);
-    end.setHours(24, 0, 0, 0);
-    return Math.max(0, end.getTime() - now.getTime());
-  };
-  const [ms, setMs] = useState(remaining);
+  const [ms, setMs] = useState(() => msUntilMidnight());
   useEffect(() => {
-    const t = setInterval(() => setMs(remaining()), 1000);
+    const t = setInterval(() => setMs(msUntilMidnight()), 1000);
     return () => clearInterval(t);
   }, []);
   const s = Math.floor(ms / 1000);

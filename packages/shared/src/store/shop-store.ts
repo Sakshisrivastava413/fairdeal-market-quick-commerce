@@ -59,7 +59,7 @@ export const newOrderId = (): string =>
 /** Drops Cart lines whose Variant is no longer in the catalog (e.g. a Cart saved before a Product was removed). */
 const knownLines = (lines: CartLine[]): CartLine[] => lines.filter((l) => getVariant(l.variantId));
 
-/** Validates a Variant can go into a Cart: it exists and is in stock. */
+/** A Variant can go into a Cart only if it exists and is in stock. */
 function checkVariant(variantId: string): CartResult {
   const variant = getVariant(variantId);
   if (!variant) return { ok: false, reason: "unknown_variant" };
@@ -69,16 +69,33 @@ function checkVariant(variantId: string): CartResult {
 
 const isValidQuantity = (q: number) => Number.isInteger(q) && q >= 0 && q <= MAX_LINE_QUANTITY;
 
+/** Storage used when none is injected: nothing is saved, so the store lives only in memory. */
+const memoryStorage: StateStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+
 export function createShopStore(options: ShopStoreOptions = {}) {
-  const { storage, now = () => new Date(), generateOrderId = newOrderId } = options;
+  const { storage = memoryStorage, now = () => new Date(), generateOrderId = newOrderId } = options;
 
   const creator = (
     set: (partial: Partial<ShopData> | ((s: ShopState) => Partial<ShopData>)) => void,
     get: () => ShopState,
   ): ShopState => {
     const cartOf = (s: ShopData) => s.carts[s.currentUserId] ?? [];
-    const writeCart = (lines: CartLine[]) =>
-      set((s) => ({ carts: { ...s.carts, [s.currentUserId]: lines } }));
+    const writeCart = (lines: CartLine[]) => set((s) => ({ carts: { ...s.carts, [s.currentUserId]: lines } }));
+
+    /** The one place a Cart line changes. Both addToCart and setQuantity go through it. */
+    const setLine = (variantId: string, quantity: number): CartResult => {
+      if (!isValidQuantity(quantity)) return { ok: false, reason: "invalid_quantity" };
+      const lines = cartOf(get());
+      if (quantity === 0) {
+        writeCart(lines.filter((l) => l.variantId !== variantId));
+        return { ok: true };
+      }
+      const check = checkVariant(variantId);
+      if (!check.ok) return check;
+      const exists = lines.some((l) => l.variantId === variantId);
+      writeCart(exists ? lines.map((l) => (l.variantId === variantId ? { ...l, quantity } : l)) : [...lines, { variantId, quantity }]);
+      return { ok: true };
+    };
 
     return {
       ...initialData(),
@@ -90,37 +107,12 @@ export function createShopStore(options: ShopStoreOptions = {}) {
       },
 
       addToCart(variantId, quantity = 1) {
-        if (!isValidQuantity(quantity) || quantity === 0) return { ok: false, reason: "invalid_quantity" };
-        if (cartOf(get()).some((l) => l.variantId === variantId && l.quantity + quantity > MAX_LINE_QUANTITY)) return { ok: false, reason: "invalid_quantity" };
-        const check = checkVariant(variantId);
-        if (!check.ok) return check;
-        const lines = cartOf(get());
-        const existing = lines.find((l) => l.variantId === variantId);
-        writeCart(
-          existing
-            ? lines.map((l) => (l.variantId === variantId ? { ...l, quantity: l.quantity + quantity } : l))
-            : [...lines, { variantId, quantity }],
-        );
-        return { ok: true };
+        if (!Number.isInteger(quantity) || quantity < 1) return { ok: false, reason: "invalid_quantity" };
+        const current = cartOf(get()).find((l) => l.variantId === variantId)?.quantity ?? 0;
+        return setLine(variantId, current + quantity);
       },
 
-      setQuantity(variantId, quantity) {
-        if (!isValidQuantity(quantity)) return { ok: false, reason: "invalid_quantity" };
-        const lines = cartOf(get());
-        if (quantity === 0) {
-          writeCart(lines.filter((l) => l.variantId !== variantId));
-          return { ok: true };
-        }
-        const check = checkVariant(variantId);
-        if (!check.ok) return check;
-        const exists = lines.some((l) => l.variantId === variantId);
-        writeCart(
-          exists
-            ? lines.map((l) => (l.variantId === variantId ? { ...l, quantity } : l))
-            : [...lines, { variantId, quantity }],
-        );
-        return { ok: true };
-      },
+      setQuantity: setLine,
 
       removeFromCart(variantId) {
         writeCart(cartOf(get()).filter((l) => l.variantId !== variantId));
@@ -159,8 +151,6 @@ export function createShopStore(options: ShopStoreOptions = {}) {
     };
   };
 
-  if (!storage) return createStore<ShopState>()(creator);
-
   return createStore<ShopState>()(
     persist(creator, {
       name: "fairdeal-shop",
@@ -185,12 +175,6 @@ export type ShopStore = ReturnType<typeof createShopStore>;
 
 export const selectCart = (state: ShopData): CartLine[] => state.carts[state.currentUserId] ?? [];
 
-export const selectCartCount = (state: ShopData): number =>
-  selectCart(state).reduce((sum, l) => sum + l.quantity, 0);
-
 /** Seed Orders plus device-placed Orders, newest first. */
 export const selectOrderHistory = (state: ShopData, userId = state.currentUserId): Order[] =>
   [...(state.placedOrders[userId] ?? []), ...getSeedOrders(userId)].sort(newestFirst);
-
-export const selectIsFirstOrder = (state: ShopData): boolean =>
-  selectOrderHistory(state).length === 0;

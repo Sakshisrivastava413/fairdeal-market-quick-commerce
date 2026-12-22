@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { Check, Clock, Sparkles } from "lucide-react";
-import { DELIVERY_ETA_MINUTES, formatRupees, getCatalogItem, PERSONA_LABELS } from "@fairdeal/shared";
-import { ProductArt } from "@/components/commerce/product-art";
+import { DELIVERY_ETA_MINUTES, formatRupees, PERSONA_LABELS } from "@fairdeal/shared";
+import { OrderLines } from "@/components/orders/order-lines";
 import { PriceBreakdown } from "./order-summary";
 import type { PlacedOrderState } from "./checkout-screen";
 
@@ -38,24 +38,7 @@ export function OrderConfirmation({ order, personaBefore, personaAfter }: Placed
 
       <section className="mt-6 rounded-2xl bg-surface p-5 shadow-card">
         <h2 className="mb-3 font-bold">Items</h2>
-        <ul className="space-y-3">
-          {order.lines.map((line) => {
-            const item = getCatalogItem(line.variantId);
-            if (!item) return null;
-            return (
-              <li key={line.variantId} className="flex items-center gap-3">
-                <ProductArt product={item.product} className="size-12 shrink-0 rounded-lg" emojiClassName="text-2xl" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold">{item.product.name}</p>
-                  <p className="text-xs text-ink-muted">
-                    {item.variant.label} × {line.quantity}
-                  </p>
-                </div>
-                <span className="text-sm font-semibold tabular-nums">{formatRupees(line.sellingPrice * line.quantity)}</span>
-              </li>
-            );
-          })}
-        </ul>
+        <OrderLines lines={order.lines} thumbnails />
         <div className="mt-5 border-t border-line pt-4">
           <PriceBreakdown summary={order.summary} />
         </div>

@@ -1,7 +1,7 @@
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { PERSONA_LABELS } from "@fairdeal/shared";
-import { HomeSectionView } from "../../components/sections";
+import { HomeSectionView } from "../../components/sections/section-view";
 import { AskButton } from "../../components/ask-button";
 import { useCurrentUser, useHomeLayout, useHydrated, usePersona } from "../../lib/hooks";
 import { colors, base } from "../../lib/theme";

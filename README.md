@@ -42,12 +42,12 @@ A persona is derived from order history. It sets the homepage.
 ```
 packages/shared/   pure TypeScript, no React
   data/            catalog, seed users and orders, homepage layouts (JSON)
-  logic/           pricing, persona, homepage layout, search, rules
+  logic/           pricing, persona, homepage layout, search, line resolution, payment options, time
   store/           zustand store: current user, carts, placed orders
   assistant/       tools, demo assistant, order confirmation, chat controller
 
 apps/web/          Next.js 16; app/api/chat is the only server code
-apps/mobile/       Expo SDK 58; tabs, assistant modal, same sections as web
+apps/mobile/       Expo SDK 58; tabs, assistant modal; same folder layout as web (sections, checkout, profile)
 ```
 
 ```mermaid
@@ -64,6 +64,9 @@ flowchart LR
 ## Key decisions
 
 - **Shared core, separate UI:** rules and state are shared; components are per app.
+- **Thin routes, composed screens:** `app/` files only set up the route. Each screen is a short composition of small files in `components/<screen>/`, and reusable pieces (e.g. `orders/OrderLines`, `ui/Card`) live in one place and are shared.
+- **Screens read the store, components take props:** a screen gets state and actions from the store and passes them down. Sections like `OrderHistory` or `CartItems` don't touch the store, so they can be reused and tested with plain data.
+- **Logic lives in `packages/shared`:** both apps use the same helpers for cart lines, the midnight countdown and payment options. Each app keeps only its own UI.
 - **No backend:** catalog and shoppers are JSON; carts and orders stay on the device.
 - **Key stays on the server:** `ANTHROPIC_API_KEY` is read only by the route handler.
 
